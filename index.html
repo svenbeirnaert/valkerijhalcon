@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valkerij Halcon</title>
+<meta name="claude:search" content="Website van Valkerij Halcon met pagina's over de roofvogels van het team, de geschiedenis van de valkerij in de Nederlanden, roofvogeleducaties voor scholen, een fotoboek en contactgegevens. Donkere aardetinten met okergele accenten en getekende vogelportretten, zoals een website van een valkenier of roofvogelcentrum.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ead8,#1d150e);--ink:light-dark(#2f2116,#f1e6d3);--soft:light-dark(#7d6a58,#bba893);--deep:#6b4226;--deep2:#4a2c18;--deep3:#8a5a36;--sand:light-dark(#f6e3c4,#2c2117);--card:light-dark(#fffdf8,#261c13);--line:light-dark(#e6d8c1,#3e2f21);--acc:#c27a1f;--olive:#5f7444;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+p{max-width:68ch}
+.page{display:none}.page.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;background:radial-gradient(120% 140% at 15% 0%,#ffdcaa2e,transparent 55%),linear-gradient(160deg,var(--deep3),var(--deep) 45%,var(--deep2));color:#f8ecd6;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #3c230f40}
+header::after{content:"";position:absolute;left:8px;right:8px;bottom:4px;border-bottom:1.5px dashed #f8ecd659}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap}
+header .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:21px;font-weight:700}
+header .brand img{height:44px;width:auto}
+nav{display:flex;flex-wrap:wrap;gap:2px;margin-inline-start:auto}
+nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:16px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#ffffff1a;outline:none}
+nav a.on{color:var(--acc)}
+#menu{display:none;margin-inline-start:auto;background:none;border:1px solid #f3e9d655;color:inherit;font:inherit;padding:8px 14px;border-radius:6px;min-height:44px}
+@media(max-width:860px){#menu{display:block}nav{display:none;width:100%;flex-direction:column;padding-bottom:10px}nav.open{display:flex}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#welkom"><img src="img/logo.png" alt="Logo Valkerij Halcon"><span>Valkerij Halcón</span></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="#welkom">Welkom</a>
+      <a href="#vogels">Onze vogels</a>
+      <a href="#geschiedenis">Geschiedenis</a>
+      <a href="#educaties">Educaties</a>
+      <a href="#fotoboek">Fotoboek</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- WELKOM -->
+<style>
+.hero{background:radial-gradient(120% 140% at 15% 0%,#ffdcaa2e,transparent 55%),radial-gradient(90% 120% at 100% 100%,#00000040,transparent 60%),linear-gradient(160deg,var(--deep3),var(--deep) 45%,var(--deep2));color:#f8ecd6;position:relative}
+.hero::after{content:"";position:absolute;left:10px;right:10px;bottom:7px;border-bottom:1.5px dashed #f8ecd659}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px}
+.hero .logo{width:min(520px,100%);margin-bottom:22px}
+.hero p{font-size:19px;color:#e6d8bf}
+.hero .pic{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--acc);box-shadow:0 20px 60px #0008;max-width:460px;justify-self:center;width:100%}
+.hero .pic img{width:100%;height:100%;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:8px;background:var(--acc);color:#241a10;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px;padding-block:48px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;text-decoration:none;display:block}
+.tile:hover{border-color:var(--acc)}
+.tile b{font-family:var(--serif);font-size:22px;display:block;margin-bottom:6px}
+.tile span{color:var(--soft)}
+.band{background:var(--olive);color:#f6f0e0}
+.band .wrap{padding-block:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px}
+.band big{font-family:var(--serif);font-size:40px;display:block;line-height:1;color:#f6e3c4}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:36px}.hero .pic{max-width:300px;order:-1}}
+</style>
+<section class="page" id="p-welkom">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="img/logo.png" alt="Valkerij Halcón">
+        <h1>Roofvogels van dichtbij</h1>
+        <p>Valkerij Halcon brengt roofvogels tot in de klas. Met valken, buizerds, een arend en uilen ontdekken leerlingen hoe een roofvogel in elkaar zit, hoe hij jaagt en waarom de valkerij al eeuwen deel uitmaakt van onze geschiedenis.</p>
+        <div class="btns"><a class="btn" href="#educaties">Een educatie boeken</a><a class="btn ghost" href="#vogels">Maak kennis met het team</a></div>
+      </div>
+      <div class="pic"><img src="img/foto/hero-woestijnbuizerd.jpg" alt="Woestijnbuizerd op de vuist van de valkenier"></div>
+    </div>
+  </div>
+  <div class="band"><div class="wrap">
+    <div><big>7</big>roofvogels in het team, van boobooksuil tot steppearend</div>
+    <div><big>2</big>delen per educatie: wat is een roofvogel, en uilen, valken en arenden</div>
+    <div><big>2010</big>het jaar waarin UNESCO de valkerij erkende als immaterieel erfgoed</div>
+  </div></div>
+  <div class="wrap tiles">
+    <a class="tile" href="#vogels"><b>Onze vogels</b><span>Wie is wie in het team, en wat je moet weten over elke soort.</span></a>
+    <a class="tile" href="#geschiedenis"><b>Geschiedenis</b><span>Van de Aziatische steppen tot de Brabantse valkeniers aan de Europese hoven.</span></a>
+    <a class="tile" href="#educaties"><b>Educaties</b><span>Natuur-historische lessen voor lager en secundair onderwijs.</span></a>
+    <a class="tile" href="#fotoboek"><b>Fotoboek</b><span>Foto's van de vogels en van educaties.</span></a>
+  </div>
+  <style>
+  .me{background:var(--card);border-block:1px solid var(--line)}
+  .me .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding-block:48px;align-items:start}
+  .me .ph{aspect-ratio:3/4;width:100%;object-fit:cover;border-radius:14px;border:4px solid var(--acc)}
+  .me blockquote{margin:22px 0;padding:18px 22px;border-inline-start:5px solid var(--acc);background:var(--sand);border-radius:0 12px 12px 0;font-family:var(--serif);font-size:23px;line-height:1.3;max-width:34ch}
+  @media(max-width:760px){.me .wrap{grid-template-columns:minmax(0,1fr)}.me .ph{max-width:220px}}
+  </style>
+  <div class="me" id="over-mij"><div class="wrap">
+    <img class="ph" src="img/foto/over-mij.jpg" alt="Sven geeft een roofvogeleducatie aan een groep leerlingen in een park" loading="lazy">
+    <div>
+      <h2>Over mij</h2>
+      <p>Ik ben Sven Beirnaert. In het dagelijkse leven ben ik leerkracht economie en informatica in het secundair onderwijs. Daarnaast ben ik actief in de paardensport, als bestuurder en als official in verschillende disciplines.</p>
+      <p>Dieren hebben me mijn hele leven geboeid, en roofvogels in het bijzonder. Ik volgde de beroepsopleiding valkenier bij Syntra. Eén vogel werden er twee, en daarna drie ... Vandaag telt het team van Halcon zeven roofvogels.</p>
+      <p>Met mijn educaties wil ik de liefde voor roofvogels en de natuur doorgeven aan jongeren, en in de eerste plaats het respect ervoor.</p>
+      <blockquote>Wat je kent, ga je respecteren. Wat je respecteert, ga je beschermen.</blockquote>
+      <p>Valkerij is bovendien erkend als immaterieel cultureel erfgoed. Die erkenning houdt in dat we de tradities bewaren en uitdragen. Ook daaraan willen de educaties bijdragen.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- VOGELS -->
+<style>
+.head{background:var(--deep);color:#f3e9d6;padding-block:44px}
+.head p{color:#e2d3b8;font-size:18px}
+.birds{display:grid;gap:28px;padding-block:44px}
+.bird{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.bird .ph{width:220px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid var(--acc);background:var(--sand)}
+.bird .ph img{width:100%;height:100%;object-fit:cover}
+.bird h2{margin-bottom:2px}
+.bird .lat{font-style:italic;color:var(--soft);margin:0 0 12px}
+.bird .team{display:flex;flex-wrap:wrap;gap:8px}.bird .who{display:inline-block;background:var(--acc);color:#241a10;font-weight:600;border-radius:99px;padding:3px 14px;margin-bottom:10px;font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:14px 0}
+.facts div{background:var(--sand);border-radius:8px;padding:10px 12px;font-size:15px}
+.facts b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.bird ul{margin:8px 0 0;padding-inline-start:20px}
+@media(max-width:700px){.bird{grid-template-columns:minmax(0,1fr)}.bird .ph{width:170px;justify-self:center}}
+</style>
+<section class="page" id="p-vogels">
+  <div class="head"><div class="wrap">
+    <h1>Het team van Halcon</h1>
+    <p>Elke vogel in ons team heeft een eigen karakter en een eigen verhaal. Hieronder stellen we ze voor, met wat weetjes over hun soort. Het team verandert af en toe.</p>
+  </div></div>
+  <div class="wrap birds" id="birds"></div>
+</section>
+
+<!-- GESCHIEDENIS -->
+<style>
+.hist{padding-block:44px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px}
+.time{border-inline-start:3px solid var(--acc);padding-inline-start:26px;display:grid;gap:30px}
+.time article{position:relative}
+.time article::before{content:"";position:absolute;inset-inline-start:-35px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+.time .when{font-weight:600;color:var(--acc);font-size:15px}
+.time h3{margin:2px 0 6px}
+.side{background:var(--olive);color:#f6f0e0;border-radius:14px;padding:26px;align-self:start;position:sticky;top:90px}
+.side h3{color:#f6e3c4}
+.side li{margin-bottom:8px}
+@media(max-width:860px){.hist{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+</style>
+<section class="page" id="p-geschiedenis">
+  <div class="head"><div class="wrap">
+    <h1>Een korte geschiedenis van de valkerij</h1>
+    <p>Valkerij is jagen met een getrainde roofvogel. Het is een van de oudste vormen van samenwerking tussen mens en dier, en onze streken speelden er eeuwenlang een hoofdrol in.</p>
+  </div></div>
+  <div class="wrap hist">
+    <div class="time">
+      <article><div class="when">Duizenden jaren geleden</div><h3>Ontstaan in Azië en het Midden-Oosten</h3><p>De valkerij ontstond bij volkeren op de steppen van Centraal-Azië en in het Midden-Oosten. Een getrainde vogel hielp om aan voedsel te komen. Via handel en volksverhuizingen raakte de kunst tot in Europa bekend.</p></article>
+      <article><div class="when">Middeleeuwen</div><h3>Jacht van koningen en edelen</h3><p>In Europa werd de valkerij een teken van rang en stand. Keizer Frederik II schreef in de 13de eeuw een beroemd boek over jagen met vogels, <i>De arte venandi cum avibus</i>. Een witte giervalk uit het hoge noorden was een van de kostbaarste geschenken die een vorst kon geven.</p></article>
+      <article><div class="when">15de en 16de eeuw</div><h3>De Brabantse valkeniers worden beroemd</h3><p>In de Nederlanden genoot de valkerij aan het Bourgondische hof een grote bloei. Valkeniers uit Turnhout en omgeving leverden hun vogels aan de vorsten. Onder de bescherming van Maria van Hongarije, landvoogdes van 1531 tot 1555, werden de Brabantse valkeniers bekend aan de West-Europese hoven. Ze trokken zelfs tot in Scandinavië en IJsland om giervalken te halen.</p></article>
+      <article><div class="when">17de tot 19de eeuw</div><h3>Valkenswaard, het centrum van Europa</h3><p>Op de heide rond Valkenswaard, net over de grens in Noord-Brabant, vingen valkeniers trekkende valken tijdens de najaarstrek. Ze richtten de vogels af en brachten ze naar de hoven. In de 17de, 18de en 19de eeuw werkten valkeniers uit Valkenswaard aan bijna alle Europese vorstenhoven.</p></article>
+      <article><div class="when">Begin 20ste eeuw</div><h3>Het einde van de beroepsvalkeniers</h3><p>Met het verdwijnen van de hofjachten verdween ook het beroep. Karel Mollen uit een bekend Valkenswaards valkeniersgeslacht werkte nog tot 1925 als een van de laatste beroepsvalkeniers.</p></article>
+      <article><div class="when">2009 en 2010</div><h3>Erkend als levend erfgoed</h3><p>De Vlaamse minister van Cultuur zette de kunst van de valkerij in 2009 op de Inventaris Vlaanderen voor Immaterieel Cultureel Erfgoed. In 2010 volgde de erkenning door UNESCO, met België als een van de landen achter de kandidatuur.</p></article>
+      <article><div class="when">Vandaag</div><h3>Valkerij in de 21ste eeuw</h3><p>Valkeniers jagen nog steeds met hun vogels, maar roofvogels worden ook ingezet om meeuwen en duiven te verjagen, en voor demonstraties en educatie. Zo blijft de kennis van vroeger levend.</p></article>
+    </div>
+    <aside class="side">
+      <h3>Wist je dat?</h3>
+      <ul>
+        <li>Iemand die met een roofvogel jaagt, heet een valkenier, ook als hij met een buizerd, arend of uil werkt.</li>
+        <li>Een mannetjesvalk is ongeveer een derde kleiner dan een vrouwtje. Daarom heet hij een tarsel, van het Latijnse woord voor 'derde'.</li>
+        <li>Het dorp Valkenswaard heette vroeger gewoon Weerd. De naam Valkenswaard duikt in de archieven voor het eerst op in 1702.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- EDUCATIES -->
+<style>
+.edu{padding-block:44px;display:grid;gap:36px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px}
+.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.part .n{font-family:var(--serif);font-size:44px;color:var(--acc);line-height:1}
+.part li{margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;counter-reset:s}
+.steps div{background:var(--sand);border-radius:12px;padding:20px}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--deep);color:#f6e3c4;font-weight:700;margin-bottom:10px}
+.cta{background:var(--deep);color:#f3e9d6;border-radius:14px;padding:30px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{margin:0}
+</style>
+<section class="page" id="p-educaties">
+  <div class="head"><div class="wrap">
+    <h1>Roofvogeleducaties voor scholen</h1>
+    <p>Natuur-historische educaties voor het lager en secundair onderwijs, aangepast aan het niveau en de leeftijd van de leerlingen. Scholen boeken ons vaak tijdens bosklassen of kasteelklassen, maar we komen ook graag naar de school.</p>
+  </div></div>
+  <div class="wrap edu">
+    <div class="parts">
+      <div class="part"><div class="n">1</div><h3>Wat maakt van een vogel een roofvogel?</h3><p>Samen met de leerlingen zoeken we het antwoord op die grote vraag. Onderweg komen aan bod:</p><ul><li>Wat is het verschil tussen uilen en dagroofvogels?</li><li>Hoe is een roofvogel aangepast aan zijn levenswijze: snavel, ogen, oren, klauwen en veren?</li><li>Welke roofvogels leven hier bij ons?</li></ul></div>
+      <div class="part"><div class="n">2</div><h3>Uilen, valken en arenden</h3><p>In het tweede deel leren de leerlingen de vogels van het team kennen en ontdekken ze de valkerij:</p><ul><li>Wat is valkerij?</li><li>Hoe en waar is de valkerij ontstaan?</li><li>Wat was het belang van de valkerij voor ons land?</li><li>Hoe worden roofvogels getraind?</li></ul></div>
+    </div>
+    <div>
+      <h2>Zo verloopt een educatie</h2>
+      <div class="steps">
+        <div><b>Contact</b><br>U belt of mailt vrijblijvend. We bespreken de leeftijd van de leerlingen, de groepsgrootte en de plaats.</div>
+        <div><b>Op bezoek</b><br>We komen met de vogels naar de school of het domein van de bos- of kasteelklassen.</div>
+        <div><b>De educatie</b><br>Ongeveer anderhalf uur. De leerlingen zien de vogels van dichtbij, stellen vragen en leren hoe een roofvogel leeft en jaagt.</div>
+        <div><b>Nabespreking</b><br>De leerkracht krijgt een lesmap voor de klas, en een veer van een havikachtige en van een uil om rond te geven.</div>
+      </div>
+    </div>
+    <div class="cta"><div><h2>Interesse voor uw klas?</h2><p style="margin:6px 0 0">Een educatie duurt ongeveer 1,5 uur. Prijs op aanvraag: bel of mail vrijblijvend.</p></div><a class="btn" href="#contact">Neem contact op</a></div>
+  </div>
+</section>
+
+<!-- FOTOBOEK -->
+<style>
+.gal{padding-block:44px;display:grid;gap:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:16px}
+.grid button{display:flex;flex-direction:column;justify-content:flex-start;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);cursor:zoom-in;text-align:start;font:inherit;color:inherit}
+.grid button:focus-visible{outline:3px solid var(--acc)}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover}
+.grid span{display:block;padding:10px 12px;font-weight:600}
+.slot{border:2px dashed var(--line);border-radius:10px;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;color:var(--soft);padding:16px;background:var(--card)}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,700px)}
+dialog::backdrop{background:#000c}
+dialog img{max-height:86vh;width:auto;margin:auto;border-radius:8px}
+dialog form{text-align:end;margin-bottom:8px}
+dialog button{min-height:44px;padding:8px 16px;border-radius:8px;border:0;background:var(--acc);color:#241a10;font:inherit;font-weight:600;cursor:pointer}
+</style>
+<section class="page" id="p-fotoboek">
+  <div class="head"><div class="wrap">
+    <h1>Fotoboek</h1>
+    <p>Beelden van onze vogels en van educaties op school, in bosklassen en kasteelklassen. Klik op een foto om ze groot te bekijken.</p>
+  </div></div>
+  <div class="wrap gal">
+    <div>
+      <h2>Op educatie</h2>
+      <div class="grid" id="g-edu"></div>
+    </div>
+    <div>
+      <h2>Onze vogels</h2>
+      <div class="grid" id="g-vogels"></div>
+    </div>
+  </div>
+  <dialog id="big"><form method="dialog"><button>Sluiten</button></form><img id="bigimg" alt=""></dialog>
+</section>
+
+<!-- CONTACT -->
+<style>
+.con{padding-block:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.card dl{margin:0;display:grid;gap:14px}
+.card dt{font-size:14px;color:var(--soft);font-weight:600}
+.card dd{margin:0;font-size:19px;overflow-wrap:anywhere}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--acc);outline-offset:1px}
+#note{margin-top:14px;color:var(--soft);font-size:15px}
+@media(max-width:800px){.con{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" id="p-contact">
+  <div class="head"><div class="wrap">
+    <h1>Contact</h1>
+    <p>Vragen over een educatie, een datum vastleggen of gewoon meer weten over de vogels? Bel of mail gerust.</p>
+  </div></div>
+  <div class="wrap con">
+    <div class="card">
+      <h2>Valkerij Halcon</h2>
+      <dl>
+        <div><dt>Contactpersoon</dt><dd>Sven Beirnaert</dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:svenbeirnaert@yahoo.co.uk">svenbeirnaert@yahoo.co.uk</a></dd></div>
+        <div><dt>Telefoon</dt><dd><a href="tel:+32475767528">0475 76 75 28</a></dd></div>
+      </dl>
+    </div>
+    <form class="card" id="form">
+      <h2>Stuur een bericht</h2>
+      <label for="f-naam">Naam</label><input id="f-naam" required autocomplete="name">
+      <label for="f-school">School of organisatie</label><input id="f-school" autocomplete="organization">
+      <label for="f-soort">Onderwerp</label>
+      <select id="f-soort"><option>Educatie voor lager onderwijs</option><option>Educatie voor secundair onderwijs</option><option>Bosklassen of kasteelklassen</option><option>Andere vraag</option></select>
+      <label for="f-msg">Bericht</label><textarea id="f-msg" rows="5" required placeholder="Gewenste datum, aantal leerlingen, leeftijd ..."></textarea>
+      <div class="btns"><button class="btn" type="submit">Opstellen in mijn e-mailprogramma</button></div>
+      <p id="note">Dit opent uw e-mailprogramma met het bericht klaar om te versturen.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<style>
+footer{background:var(--deep2);color:#d9c9aa;padding-block:30px;margin-top:20px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer img{height:54px;width:auto}
+</style>
+<footer><div class="wrap"><img src="img/logo.png" alt="Valkerij Halcon"><div>Valkerij Halcon · Sven Beirnaert · svenbeirnaert@yahoo.co.uk · 0475 76 75 28</div></div></footer>
+
+<script>
+{
+function age(d){const b=new Date(d+'T12:00:00'),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;if(m<12)return m+' maanden';const y=Math.floor(m/12);return y+' jaar'}
+const birds=[
+ {team:[["Flo","","2022-05-05"]],soort:"Boobooksuil",foto:"flo",lat:"Ninox boobook",img:"boobook",
+  f:[["Leefgebied","Australië, Nieuw-Guinea en Indonesië"],["Lengte","27 – 36 cm"],["Spanwijdte","60 – 85 cm"],["Gewicht","150 – 300 g"],["Prooien","insecten, kleine zoogdieren, vogels"],["Status","niet bedreigd"]],
+  w:["De boobook dankt zijn naam aan zijn roep: een tweetonig 'boo-book' dat je 's nachts hoort.","Hij leeft in bossen, maar ook in tuinen en parken van steden.","De vrouwtjes zijn iets zwaarder dan de mannetjes."]},
+ {team:[["Paco","m","2026-04-26"]],soort:"Hybride valk",lat:"Falco peregrinus × (F. cherrug × F. rusticolus)",img:"saker",
+  f:[["Moeder","slechtvalk"],["Vader","hybride sakervalk × giervalk"],["Paco is","½ slechtvalk, ¼ sakervalk, ¼ giervalk"]],
+  w:["Een hybride is een kruising tussen twee soorten. Valkeniers kruisen valken om de snelheid van de slechtvalk te combineren met de kracht van de grotere valken.","De slechtvalk is het snelste dier op aarde: in duikvlucht haalt hij meer dan 300 km/u.","De giervalk uit het hoge noorden is de grootste valk ter wereld, de sakervalk leeft op de steppen van Europa en Azië."]},
+ {team:[["Kahn","m","2008-05-16"]],soort:"Giervalk",lat:"Falco rusticolus",img:"gier",
+  f:[["Leefgebied","Noordpoolgebied: Groenland, Canada, Scandinavië, Rusland"],["Lengte","50 – 65 cm"],["Spanwijdte","110 – 135 cm"],["Gewicht","♂ 800 – 1300 g, ♀ 1400 – 2100 g"],["Prooien","sneeuwhoenders, eenden, meeuwen, lemmingen"],["Status","niet bedreigd"]],
+  w:["De giervalk is de grootste valk ter wereld.","Er bestaan witte, grijze en donkere giervalken.","In de 16de eeuw reisden Brabantse valkeniers tot in IJsland en Scandinavië om giervalken te halen."]},
+ {team:[["Rico","m","2025-10-01"],["Mila","f","2017-07-01"]],soort:"Woestijnbuizerd",foto:"woestijnbuizerd",lat:"Parabuteo unicinctus",img:"woestijn",
+  f:[["Leefgebied","zuiden van de VS tot Zuid-Amerika"],["Lengte","46 – 59 cm"],["Spanwijdte","100 – 120 cm"],["Gewicht","♂ 550 – 875 g, ♀ 825 – 1200 g"],["Leeftijd","wild 10 – 12 jaar, in gevangenschap 20 – 25 jaar"],["Status","niet bedreigd"]],
+  w:["De woestijnbuizerd is de enige roofvogel die echt in groep jaagt, als een roedel wolven.","Door hun sociale karakter zijn het populaire vogels in de valkerij en bij educaties."]},
+ {team:[["Maurice","","2020-04-01"]],soort:"Afrikaanse oehoe",foto:"maurice",lat:"Bubo africanus",img:"oehoe",
+  f:[["Leefgebied","Afrika ten zuiden van de Sahara"],["Lengte","± 45 cm"],["Spanwijdte","100 – 140 cm"],["Gewicht","♂ 490 – 620 g, ♀ 640 – 850 g"],["Prooien","insecten, knaagdieren, vogels, reptielen"],["Status","niet bedreigd"]],
+  w:["Hij is een van de kleinste oehoes. De grootste uil van Afrika is de melkuil.","Hij heeft opvallende gele ogen en oorpluimen.","Zoals alle uilen kan hij zijn kop tot 270° naar links en naar rechts draaien."]},
+ {team:[["Mik","m","1998-01-01"]],soort:"Steppearend",foto:"mik",lat:"Aquila nipalensis",img:"steppe",
+  f:[["Leefgebied","steppen van Oost-Europa tot Mongolië"],["Lengte","62 – 74 cm"],["Spanwijdte","165 – 214 cm"],["Gewicht","♂ 2 – 3,5 kg, ♀ 2,3 – 4,9 kg"],["Prooien","grondeekhoorns, vogels, aas"],["Status","bedreigd (sinds 2015)"]],
+  w:["De steppearend is een trekvogel die in Afrika en het zuiden van Azië overwintert.","Zijn gele mondhoek loopt door tot voorbij het oog.","Hij broedt op de grond, wat hem kwetsbaar maakt."]}
+];
+document.getElementById('birds').innerHTML=birds.map(b=>`<article class="bird"><div class="ph"><img src="${b.foto?'img/foto/kaart-'+b.foto+'.jpg':'img/vogel-'+b.img+'.jpg'}" alt="${b.foto?'Foto':'Tekening'} van een ${b.soort.toLowerCase()}" loading="lazy"></div><div><div class="team">${b.team.map(t=>`<span class="who">${t[0]}${t[1]==='m'?' ♂':t[1]==='f'?' ♀':''} · ${age(t[2])}</span>`).join('')}</div><h2>${b.soort}</h2><p class="lat">${b.lat}</p><div class="facts">${b.f.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div><h3>Weetjes</h3><ul>${b.w.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+
+
+const gal={edu:[["educatie-1","Educatie in openlucht"],["educatie-2","Leerlingen kijken mee"],["educatie-3","Een vlucht tijdens de educatie"],["educatie-4","Uitleg bij de vogels"]],
+ vogels:[["woestijnbuizerd-1","Woestijnbuizerd op de vuist"],["woestijnbuizerd-2","Woestijnbuizerd"],["woestijnbuizerd-3","Woestijnbuizerd in vlucht"],["woestijnbuizerd-4","Woestijnbuizerd"],["boobooksuil-1","Boobooksuil op de handschoen"],["boobooksuil-2","Boobooksuil"],["boobooksuil-3","Boobooksuil"],["oehoe-1","Afrikaanse oehoe"],["oehoe-2","Afrikaanse oehoe"],["oehoe-3","Afrikaanse oehoe"],["arend-1","Steppearend"],["arend-2","Steppearend op de vuist"],["arend-3","Steppearend"],["giervalk-1","Bob, sakervalk, vloog vroeger voor Halcon"],["valk-1","In herinnering: onze giervalk"],["valk-2","In herinnering: onze giervalk"]]};
+for(const k in gal)document.getElementById('g-'+k).innerHTML=gal[k].map(g=>`<button data-src="img/foto/${g[0]}.jpg" data-alt="${g[1]}"><img src="img/foto/${g[0]}-k.jpg" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></button>`).join('');
+const dlg=document.getElementById('big'),bi=document.getElementById('bigimg');
+document.getElementById('p-fotoboek').addEventListener('click',e=>{const b=e.target.closest('.grid button');if(!b)return;bi.src=b.dataset.src;bi.alt=b.dataset.alt;dlg.showModal()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const pages=['welkom','vogels','geschiedenis','educaties','fotoboek','contact'];
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+function show(){let h=location.hash.slice(1);if(!pages.includes(h))h='welkom';
+ for(const p of pages)document.getElementById('p-'+p).classList.toggle('on',p===h);
+ for(const a of nav.querySelectorAll('a'))a.classList.toggle('on',a.getAttribute('href')==='#'+h);
+ nav.classList.remove('open');menu.setAttribute('aria-expanded','false');window.scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const body=`Naam: ${v('f-naam')}\nSchool/organisatie: ${v('f-school')}\n\n${v('f-msg')}`;
+ location.href='mailto:svenbeirnaert@yahoo.co.uk?subject='+encodeURIComponent(v('f-soort'))+'&body='+encodeURIComponent(body);
+ document.getElementById('note').textContent='Opent uw e-mailprogramma niet? Mail dan rechtstreeks naar svenbeirnaert@yahoo.co.uk.'});
+}
+</script>
+</body>
+</html>
