@@ -74,6 +74,15 @@ nav a.on{color:var(--acc)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:36px}.hero .pic{max-width:300px;order:-1}}
 </style>
 <section class="page" id="p-welkom">
+  <style>
+  #kerst{display:none;background:var(--deep2)}
+  #kerst.on{display:block}
+  #kerst img{width:100%;height:auto;max-width:1920px;margin:0 auto}
+  .kerst .hero .pic{display:none}
+  .kerst .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .kerst .hero .logo{display:none}
+  </style>
+  <div id="kerst"><picture><source media="(max-width:700px)" srcset="img/kerstbanner-smal.jpg"><img src="img/kerstbanner.jpg" alt="Valkerij Halcón wenst u een zalig kerstfeest en een gelukkig nieuwjaar" width="1920" height="500"></picture></div>
   <div class="hero">
     <div class="wrap">
       <div>
@@ -206,13 +215,13 @@ nav a.on{color:var(--acc)}
     <div>
       <h2>Zo verloopt een educatie</h2>
       <div class="steps">
-        <div><b>Contact</b><br>U belt of mailt vrijblijvend. We bespreken de leeftijd van de leerlingen, de groepsgrootte en de plaats.</div>
+        <div><b>Contact</b><br>U mailt vrijblijvend. We bespreken de leeftijd van de leerlingen, de groepsgrootte en de plaats.</div>
         <div><b>Op bezoek</b><br>We komen met de vogels naar de school of het domein van de bos- of kasteelklassen.</div>
         <div><b>De educatie</b><br>Ongeveer anderhalf uur. De leerlingen zien de vogels van dichtbij, stellen vragen en leren hoe een roofvogel leeft en jaagt.</div>
         <div><b>Nabespreking</b><br>De leerkracht krijgt een lesmap voor de klas, en een veer van een havikachtige en van een uil om rond te geven.</div>
       </div>
     </div>
-    <div class="cta"><div><h2>Interesse voor uw klas?</h2><p style="margin:6px 0 0">Een educatie duurt ongeveer 1,5 uur. Prijs op aanvraag: bel of mail vrijblijvend.</p></div><a class="btn" href="#contact">Neem contact op</a></div>
+    <div class="cta"><div><h2>Interesse voor uw klas?</h2><p style="margin:6px 0 0">Een educatie duurt ongeveer 1,5 uur. Prijs op aanvraag: mail vrijblijvend.</p></div><a class="btn" href="#contact">Neem contact op</a></div>
   </div>
 </section>
 
@@ -265,7 +274,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--acc);outline-off
 <section class="page" id="p-contact">
   <div class="head"><div class="wrap">
     <h1>Contact</h1>
-    <p>Vragen over een educatie, een datum vastleggen of gewoon meer weten over de vogels? Bel of mail gerust.</p>
+    <p>Vragen over een educatie, een datum vastleggen of gewoon meer weten over de vogels? Mail gerust.</p>
   </div></div>
   <div class="wrap con">
     <div class="card">
@@ -273,7 +282,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--acc);outline-off
       <dl>
         <div><dt>Contactpersoon</dt><dd>Sven Beirnaert</dd></div>
         <div><dt>E-mail</dt><dd><a href="mailto:svenbeirnaert@yahoo.co.uk">svenbeirnaert@yahoo.co.uk</a></dd></div>
-        <div><dt>Telefoon</dt><dd><a href="tel:+32475767528">0475 76 75 28</a></dd></div>
+        <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=100058913541208" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-5px;margin-inline-end:8px"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path d="M13.4 19v-6h2l.3-2.4h-2.3V9.1c0-.7.2-1.2 1.2-1.2h1.2V5.8c-.2 0-.9-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.8H9V13h2V19z" fill="#fff"/></svg>Valkerij Halcón op Facebook</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/valkerijhalcon/" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-5px;margin-inline-end:8px"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1.1" fill="#fff"/></svg>@valkerijhalcon</a></dd></div>
       </dl>
     </div>
     <form class="card" id="form">
@@ -296,7 +306,7 @@ footer{background:var(--deep2);color:#d9c9aa;padding-block:30px;margin-top:20px;
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 footer img{height:54px;width:auto}
 </style>
-<footer><div class="wrap"><img src="img/logo.png" alt="Valkerij Halcon"><div>Valkerij Halcon · Sven Beirnaert · svenbeirnaert@yahoo.co.uk · 0475 76 75 28</div></div></footer>
+<footer><div class="wrap"><img src="img/logo.png" alt="Valkerij Halcon"><div>Valkerij Halcon · Sven Beirnaert · svenbeirnaert@yahoo.co.uk · <a href="https://www.facebook.com/profile.php?id=100058913541208" target="_blank" rel="noopener" aria-label="Valkerij Halcón op Facebook"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-5px;margin-inline-end:6px"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path d="M13.4 19v-6h2l.3-2.4h-2.3V9.1c0-.7.2-1.2 1.2-1.2h1.2V5.8c-.2 0-.9-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.8H9V13h2V19z" fill="#fff"/></svg>Facebook</a> · <a href="https://www.instagram.com/valkerijhalcon/" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-5px;margin-inline-end:6px"><defs><linearGradient id="igg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg2)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1.1" fill="#fff"/></svg>Instagram</a></div></div></footer>
 
 <script>
 {
@@ -324,12 +334,13 @@ const birds=[
 document.getElementById('birds').innerHTML=birds.map(b=>`<article class="bird"><div class="ph"><img src="${b.foto?'img/foto/kaart-'+b.foto+'.jpg':'img/vogel-'+b.img+'.jpg'}" alt="${b.foto?'Foto':'Tekening'} van een ${b.soort.toLowerCase()}" loading="lazy"></div><div><div class="team">${b.team.map(t=>`<span class="who">${t[0]}${t[1]==='m'?' ♂':t[1]==='f'?' ♀':''} · ${age(t[2])}</span>`).join('')}</div><h2>${b.soort}</h2><p class="lat">${b.lat}</p><div class="facts">${b.f.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div><h3>Weetjes</h3><ul>${b.w.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
 
 
-const gal={edu:[["educatie-1","Educatie in openlucht"],["educatie-2","Leerlingen kijken mee"],["educatie-3","Een vlucht tijdens de educatie"],["educatie-4","Uitleg bij de vogels"]],
+const gal={edu:[["educatie-1","Educatie in openlucht"],["educatie-2","Leerlingen kijken mee"],["educatie-3","Een vlucht tijdens de educatie"],["educatie-4","Uitleg bij de vogels"],["educatie-5","Een woestijnbuizerd op het blok"],["educatie-6","Op bezoek op een speelplaats"],["educatie-7","Kennismaking met een uil"],["educatie-8","De Afrikaanse oehoe van dichtbij"],["educatie-9","De leerlingen kijken mee"],["educatie-10","Uitleg aan de omheining"],["educatie-11","Vleugels wijd open"],["educatie-12","Iedereen wil de vogel zien"],["educatie-13","Een leerling mag helpen"],["educatie-14","Aandachtig luisteren"]],
  vogels:[["woestijnbuizerd-1","Woestijnbuizerd op de vuist"],["woestijnbuizerd-2","Woestijnbuizerd"],["woestijnbuizerd-3","Woestijnbuizerd in vlucht"],["woestijnbuizerd-4","Woestijnbuizerd"],["boobooksuil-1","Boobooksuil op de handschoen"],["boobooksuil-2","Boobooksuil"],["boobooksuil-3","Boobooksuil"],["oehoe-1","Afrikaanse oehoe"],["oehoe-2","Afrikaanse oehoe"],["oehoe-3","Afrikaanse oehoe"],["arend-1","Steppearend"],["arend-2","Steppearend op de vuist"],["arend-3","Steppearend"],["giervalk-1","Bob, sakervalk, vloog vroeger voor Halcon"],["valk-1","In herinnering: onze giervalk"],["valk-2","In herinnering: onze giervalk"]]};
 for(const k in gal)document.getElementById('g-'+k).innerHTML=gal[k].map(g=>`<button data-src="img/foto/${g[0]}.jpg" data-alt="${g[1]}"><img src="img/foto/${g[0]}-k.jpg" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></button>`).join('');
 const dlg=document.getElementById('big'),bi=document.getElementById('bigimg');
 document.getElementById('p-fotoboek').addEventListener('click',e=>{const b=e.target.closest('.grid button');if(!b)return;bi.src=b.dataset.src;bi.alt=b.dataset.alt;dlg.showModal()});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+{const d=new Date(),m=d.getMonth(),day=d.getDate();if((m===11&&day>=10)||(m===0&&day<=15)){document.getElementById('kerst').classList.add('on');document.body.classList.add('kerst')}}
 const pages=['welkom','vogels','geschiedenis','educaties','fotoboek','contact'];
 const nav=document.getElementById('nav'),menu=document.getElementById('menu');
 function show(){let h=location.hash.slice(1);if(!pages.includes(h))h='welkom';
