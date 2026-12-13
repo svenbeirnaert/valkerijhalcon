@@ -110,7 +110,9 @@ nav a.on{color:var(--acc)}
   .me{background:var(--card);border-block:1px solid var(--line)}
   .me .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding-block:48px;align-items:start}
   .me .ph{aspect-ratio:3/4;width:100%;object-fit:cover;border-radius:14px;border:4px solid var(--acc)}
-  .me blockquote{margin:22px 0;padding:18px 22px;border-inline-start:5px solid var(--acc);background:var(--sand);border-radius:0 12px 12px 0;font-family:var(--serif);font-size:23px;line-height:1.3;max-width:34ch}
+  .me blockquote{margin:22px 0;padding:18px 22px;border-inline-start:5px solid var(--acc);background:var(--sand);border-radius:0 12px 12px 0;font-family:var(--serif);font-size:clamp(18px,2.2vw,23px);line-height:1.35;width:fit-content;max-width:100%}
+  .me blockquote span{display:block}
+  @media(min-width:600px){.me blockquote span{white-space:nowrap}}
   @media(max-width:760px){.me .wrap{grid-template-columns:minmax(0,1fr)}.me .ph{max-width:220px}}
   </style>
   <div class="me" id="over-mij"><div class="wrap">
@@ -120,7 +122,7 @@ nav a.on{color:var(--acc)}
       <p>Ik ben Sven Beirnaert. In het dagelijkse leven ben ik leerkracht economie en informatica in het secundair onderwijs. Daarnaast ben ik actief in de paardensport, als bestuurder en als official in verschillende disciplines.</p>
       <p>Dieren hebben me mijn hele leven geboeid, en roofvogels in het bijzonder. Ik volgde de beroepsopleiding valkenier bij Syntra. Eén vogel werden er twee, en daarna drie ... Vandaag telt het team van Halcon zeven roofvogels.</p>
       <p>Met mijn educaties wil ik de liefde voor roofvogels en de natuur doorgeven aan jongeren, en in de eerste plaats het respect ervoor.</p>
-      <blockquote>Wat je kent, ga je respecteren. Wat je respecteert, ga je beschermen.</blockquote>
+      <blockquote><span>Wat je kent, ga je respecteren.</span><span>Wat je respecteert, ga je beschermen.</span></blockquote>
       <p>Valkerij is bovendien erkend als immaterieel cultureel erfgoed. Die erkenning houdt in dat we de tradities bewaren en uitdragen. Ook daaraan willen de educaties bijdragen.</p>
     </div>
   </div></div>
