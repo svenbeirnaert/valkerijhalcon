@@ -45,6 +45,7 @@ nav a.on{color:var(--acc)}
       <a href="geschiedenis.html">Geschiedenis</a>
       <a href="educaties.html" class="on" aria-current="page">Educaties</a>
       <a href="fotoboek.html">Fotoboek</a>
+      <a href="downloads.html">Downloads</a>
       <a href="contact.html">Contact</a>
     </nav>
   </div>
@@ -134,7 +135,7 @@ const dlg=document.getElementById('big'),bi=document.getElementById('bigimg');
 if(dlg){document.getElementById('p-fotoboek').addEventListener('click',e=>{const b=e.target.closest('.grid button');if(!b)return;bi.src=b.dataset.src;bi.alt=b.dataset.alt;dlg.showModal()});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});}
 {const d=new Date(),m=d.getMonth(),day=d.getDate();if((m===11&&day>=10)||(m===0&&day<=15)){if(document.getElementById('kerst')){document.getElementById('kerst').classList.add('on');document.body.classList.add('kerst')}}}
-const pages={vogels:'vogels.html',geschiedenis:'geschiedenis.html',educaties:'educaties.html',fotoboek:'fotoboek.html',contact:'contact.html'};
+const pages={vogels:'vogels.html',geschiedenis:'geschiedenis.html',educaties:'educaties.html',fotoboek:'fotoboek.html',downloads:'downloads.html',contact:'contact.html'};
 {const h=location.hash.slice(1);if(pages[h])location.replace(pages[h])}
 const nav=document.getElementById('nav'),menu=document.getElementById('menu');
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
