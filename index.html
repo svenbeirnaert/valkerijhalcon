@@ -123,6 +123,27 @@ nav a.on{color:var(--acc)}
       <p>Valkerij is bovendien erkend als immaterieel cultureel erfgoed. Die erkenning houdt in dat we de tradities bewaren en uitdragen. Ook daaraan wil ik met de educaties bijdragen.</p>
     </div>
   </div></div>
+  <style>
+  .nieuws .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;padding-block:48px;align-items:start}
+  .fbbox{background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:260px;display:grid;place-items:center;padding:24px;text-align:center;overflow:hidden}
+  .fbbox iframe{width:100%;max-width:500px;height:640px;border:0;display:block}
+  .fbbox.on{padding:0;background:#fff}
+  .fbbox small{display:block;margin-top:12px;color:var(--soft);font-size:.85rem;max-width:38ch}
+  @media(max-width:860px){.nieuws .wrap{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <div class="nieuws" id="nieuws"><div class="wrap">
+    <div>
+      <h2>Laatste nieuws</h2>
+      <p>Op Facebook en Instagram delen we foto's van onze educaties, nieuws over de vogels en weetjes over roofvogels.</p>
+      <p><a class="btn" href="https://www.facebook.com/profile.php?id=100058913541208" target="_blank" rel="noopener">Volg ons op Facebook</a> <a class="btn" href="https://www.instagram.com/valkerijhalcon/" target="_blank" rel="noopener">Volg ons op Instagram</a></p>
+    </div>
+    <div class="fbbox" id="fbbox">
+      <div>
+        <button class="btn" type="button" id="fbload">Toon onze laatste Facebookberichten</button>
+        <small>Als je hierop klikt, wordt inhoud van Facebook geladen. Facebook kan daarbij cookies plaatsen.</small>
+      </div>
+    </div>
+  </div></div>
 </section>
 
 </main>
@@ -166,6 +187,7 @@ for(let i=gal.vogels.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[
 for(const k in gal){const n=document.getElementById('n-'+k);if(n)n.textContent=gal[k].length+" foto's"}
 function album(){const a=document.getElementById('albums');if(!a)return;const h=location.hash.slice(1);let open=false;for(const el of document.querySelectorAll('.alb')){el.hidden=el.id!==h;if(el.id===h)open=true}a.hidden=open;if(open)scrollTo(0,0)}
 addEventListener('hashchange',album);album();
+(()=>{const b=document.getElementById('fbload');if(!b)return;b.addEventListener('click',()=>{const box=document.getElementById('fbbox');const w=Math.min(500,Math.max(280,box.clientWidth));const u='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent('https://www.facebook.com/profile.php?id=100058913541208')+'&tabs=timeline&width='+w+'&height=640&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false&locale=nl_NL';box.classList.add('on');box.innerHTML='<iframe title="Laatste berichten van Valkerij Halcón op Facebook" src="'+u+'" loading="lazy" allow="encrypted-media" style="width:'+w+'px"></iframe>'})})();
 for(const k in gal)if(document.getElementById('g-'+k))document.getElementById('g-'+k).innerHTML=gal[k].map(g=>`<button data-src="${g[0].startsWith("educatie")?"educatie":"foto"}/${g[0]}.jpg" data-alt="${g[1]}"><img src="${g[0].startsWith("educatie")?"educatie":"foto"}/${g[0]}-k.jpg" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></button>`).join('');
 const dlg=document.getElementById('big'),bi=document.getElementById('bigimg');
 if(dlg){document.getElementById('p-fotoboek').addEventListener('click',e=>{const b=e.target.closest('.grid button');if(!b)return;bi.src=b.dataset.src;bi.alt=b.dataset.alt;dlg.showModal()});
