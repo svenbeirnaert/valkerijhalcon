@@ -97,22 +97,32 @@ nav a.on{color:var(--acc)}
       <div class="pic"><img src="foto/hero-woestijnbuizerd.jpg" alt="Woestijnbuizerd op de vuist van de valkenier"></div>
     </div>
   </div>
-  <div class="wrap tiles">
+  <style>
+  .home2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;padding-block:44px;align-items:start}
+  .home2 .tiles{padding-block:0 32px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(max-width:560px){.home2 .tiles{grid-template-columns:minmax(0,1fr)}}
+  .me{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;align-items:start}
+  .me .ph{aspect-ratio:3/4;width:100%;object-fit:cover;border-radius:14px;border:4px solid var(--acc)}
+  .me h2{margin-top:0}
+  .me blockquote{margin:22px 0;padding:18px 22px;border-inline-start:5px solid var(--acc);background:var(--sand);border-radius:0 12px 12px 0;font-family:var(--serif);font-size:clamp(18px,2vw,22px);line-height:1.35}
+  .me blockquote span{display:block}
+  .fbside{background:var(--olive);color:#f6f0e0;border-radius:14px;padding:22px 20px;position:sticky;top:90px}
+  .fbside h3{color:#f6e3c4;margin:0 0 14px}
+  .fbside .fbframe{background:#fff;border-radius:10px;overflow:hidden}
+  .fbside iframe{border:0;display:block;width:100%;height:600px}
+  .fbside a{color:#f6e3c4}
+  @media(max-width:960px){.home2{grid-template-columns:minmax(0,1fr)}.fbside{position:static;max-width:540px}}
+  @media(max-width:700px){.me{grid-template-columns:minmax(0,1fr)}.me .ph{max-width:220px}}
+  </style>
+  <div class="wrap home2">
+    <div>
+    <div class="tiles">
     <a class="tile" href="vogels.html"><b>Onze vogels</b><span>Wie is wie in het team, en wat je moet weten over elke soort.</span></a>
     <a class="tile" href="geschiedenis.html"><b>Geschiedenis</b><span>Van de Aziatische steppen tot de Brabantse valkeniers aan de Europese hoven.</span></a>
     <a class="tile" href="educaties.html"><b>Educaties</b><span>Natuur-historische lessen voor lager en secundair onderwijs.</span></a>
     <a class="tile" href="fotoboek.html"><b>Fotoboek</b><span>Foto's van de vogels en van educaties.</span></a>
   </div>
-  <style>
-  .me{background:var(--card);border-block:1px solid var(--line)}
-  .me .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding-block:48px;align-items:start}
-  .me .ph{aspect-ratio:3/4;width:100%;object-fit:cover;border-radius:14px;border:4px solid var(--acc)}
-  .me blockquote{margin:22px 0;padding:18px 22px;border-inline-start:5px solid var(--acc);background:var(--sand);border-radius:0 12px 12px 0;font-family:var(--serif);font-size:clamp(18px,2.2vw,23px);line-height:1.35;width:fit-content;max-width:100%}
-  .me blockquote span{display:block}
-  @media(min-width:600px){.me blockquote span{white-space:nowrap}}
-  @media(max-width:760px){.me .wrap{grid-template-columns:minmax(0,1fr)}.me .ph{max-width:220px}}
-  </style>
-  <div class="me" id="over-mij"><div class="wrap">
+    <div class="me" id="over-mij">
     <img class="ph" src="foto/over-mij.jpg" alt="Sven Beirnaert met savannearend Mik op de vuist" loading="lazy">
     <div>
       <h2>Over mij</h2>
@@ -122,28 +132,13 @@ nav a.on{color:var(--acc)}
       <blockquote><span>Wat je kent, ga je respecteren.</span><span>Wat je respecteert, ga je beschermen.</span></blockquote>
       <p>Valkerij is bovendien erkend als immaterieel cultureel erfgoed. Die erkenning houdt in dat we de tradities bewaren en uitdragen. Ook daaraan wil ik met de educaties bijdragen.</p>
     </div>
-  </div></div>
-  <style>
-  .nieuws .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;padding-block:48px;align-items:start}
-  .fbbox{background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:260px;display:grid;place-items:center;padding:24px;text-align:center;overflow:hidden}
-  .fbbox iframe{width:100%;max-width:500px;height:640px;border:0;display:block}
-  .fbbox.on{padding:0;background:#fff}
-  .fbbox small{display:block;margin-top:12px;color:var(--soft);font-size:.85rem;max-width:38ch}
-  @media(max-width:860px){.nieuws .wrap{grid-template-columns:minmax(0,1fr)}}
-  </style>
-  <div class="nieuws" id="nieuws"><div class="wrap">
-    <div>
-      <h2>Laatste nieuws</h2>
-      <p>Op Facebook en Instagram delen we foto's van onze educaties, nieuws over de vogels en weetjes over roofvogels.</p>
-      <p><a class="btn" href="https://www.facebook.com/profile.php?id=100058913541208" target="_blank" rel="noopener">Volg ons op Facebook</a> <a class="btn" href="https://www.instagram.com/valkerijhalcon/" target="_blank" rel="noopener">Volg ons op Instagram</a></p>
     </div>
-    <div class="fbbox" id="fbbox">
-      <div>
-        <button class="btn" type="button" id="fbload">Toon onze laatste Facebookberichten</button>
-        <small>Als je hierop klikt, wordt inhoud van Facebook geladen. Facebook kan daarbij cookies plaatsen.</small>
-      </div>
     </div>
-  </div></div>
+    <aside class="fbside" aria-labelledby="fbtitel">
+      <h3 id="fbtitel">Laatste nieuws</h3>
+      <div class="fbframe" id="fbbox"><noscript><p style="color:#241a10;padding:16px">Bekijk ons laatste nieuws op <a style="color:#6b4226" href="https://www.facebook.com/profile.php?id=100058913541208">Facebook</a>.</p></noscript></div>
+    </aside>
+  </div>
 </section>
 
 </main>
@@ -168,7 +163,7 @@ const birds=[
  {team:[["Kahn","m","2008-05-16"],["Lucy","f","",1]],soort:"Giervalk",foto:"kahn",lat:"Falco rusticolus",img:"gier",
   f:[["Leefgebied","Noordpoolgebied: Groenland, Canada, Scandinavië, Rusland"],["Lengte","50 – 65 cm"],["Spanwijdte","110 – 135 cm"],["Gewicht","♂ 800 – 1300 g, ♀ 1400 – 2100 g"],["Prooien","sneeuwhoenders, eenden, meeuwen, lemmingen"],["Status","niet bedreigd"]],
   w:["In de middeleeuwen was een giervalk zijn gewicht in goud waard.","Er bestaan witte, grijze en donkere giervalken.","In de 16de eeuw reisden Brabantse valkeniers tot in IJsland en Scandinavië om giervalken te halen."]},
- {team:[["Rico","m","2025-10-01"],["Mila","f","2017-07-01"]],soort:"Woestijnbuizerd",foto:"woestijnbuizerd",lat:"Parabuteo unicinctus",img:"woestijn",
+ {team:[["Rico","m","2025-10-01"],["Mila","f","2017-07-01"],["Iza","f","2017-07-01"]],soort:"Woestijnbuizerd",foto:"woestijnbuizerd",lat:"Parabuteo unicinctus",img:"woestijn",
   f:[["Leefgebied","zuiden van de VS tot Zuid-Amerika"],["Lengte","46 – 59 cm"],["Spanwijdte","100 – 120 cm"],["Gewicht","♂ 550 – 875 g, ♀ 825 – 1200 g"],["Leeftijd","wild 10 – 12 jaar, in gevangenschap 20 – 25 jaar"],["Status","niet bedreigd"]],
   w:["De woestijnbuizerd is de enige roofvogel die echt in groep jaagt, als een roedel wolven.","Door hun sociale karakter zijn het populaire vogels in de valkerij en bij educaties.","Parabuteo betekent 'bijna een buizerd' (Grieks para = naast, buteo = buizerd). Unicinctus betekent 'met één band', naar de witte band op zijn staart."]},
  {team:[["Maurice","","2020-04-01"]],soort:"Afrikaanse oehoe",foto:"maurice",lat:"Bubo africanus",img:"oehoe",
@@ -187,7 +182,7 @@ for(let i=gal.vogels.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[
 for(const k in gal){const n=document.getElementById('n-'+k);if(n)n.textContent=gal[k].length+" foto's"}
 function album(){const a=document.getElementById('albums');if(!a)return;const h=location.hash.slice(1);let open=false;for(const el of document.querySelectorAll('.alb')){el.hidden=el.id!==h;if(el.id===h)open=true}a.hidden=open;if(open)scrollTo(0,0)}
 addEventListener('hashchange',album);album();
-(()=>{const b=document.getElementById('fbload');if(!b)return;b.addEventListener('click',()=>{const box=document.getElementById('fbbox');const w=Math.min(500,Math.max(280,box.clientWidth));const u='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent('https://www.facebook.com/profile.php?id=100058913541208')+'&tabs=timeline&width='+w+'&height=640&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false&locale=nl_NL';box.classList.add('on');box.innerHTML='<iframe title="Laatste berichten van Valkerij Halcón op Facebook" src="'+u+'" loading="lazy" allow="encrypted-media" style="width:'+w+'px"></iframe>'})})();
+(()=>{const box=document.getElementById('fbbox');if(!box)return;const w=Math.min(500,Math.max(180,Math.floor(box.clientWidth)));const u='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent('https://www.facebook.com/profile.php?id=100058913541208')+'&tabs=timeline&width='+w+'&height=600&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false&locale=nl_NL';box.innerHTML='<iframe title="Laatste berichten van Valkerij Halcón op Facebook" src="'+u+'" loading="lazy" allow="encrypted-media"></iframe>'})();
 for(const k in gal)if(document.getElementById('g-'+k))document.getElementById('g-'+k).innerHTML=gal[k].map(g=>`<button data-src="${g[0].startsWith("educatie")?"educatie":"foto"}/${g[0]}.jpg" data-alt="${g[1]}"><img src="${g[0].startsWith("educatie")?"educatie":"foto"}/${g[0]}-k.jpg" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></button>`).join('');
 const dlg=document.getElementById('big'),bi=document.getElementById('bigimg');
 if(dlg){document.getElementById('p-fotoboek').addEventListener('click',e=>{const b=e.target.closest('.grid button');if(!b)return;bi.src=b.dataset.src;bi.alt=b.dataset.alt;dlg.showModal()});
