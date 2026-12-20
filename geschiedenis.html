@@ -91,6 +91,69 @@ nav a.on{color:var(--acc)}
       </ul>
     </aside>
   </div>
+
+  <!-- FILMPJE IN DE KIJKER: de lijst met filmpjes staat in filmpjes.js -->
+  <style>
+  .film{padding-block:10px 50px}
+  .film .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;max-width:860px}
+  .film .kop{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 4px}
+  .film h2{margin-bottom:.3em}
+  .film .bron{color:var(--soft);font-size:15px;margin:0 0 16px}
+  .film .speler{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1d150e;border:0;padding:0;cursor:pointer;display:block}
+  .film .speler.staand{aspect-ratio:9/16;max-width:340px}
+  .film .speler img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .2s}
+  .film .speler:hover img,.film .speler:focus-visible img{opacity:1}
+  .film .speler .play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:#c27a1fe6;display:grid;place-items:center;box-shadow:0 4px 18px #0006}
+  .film .speler .play::after{content:"";border-style:solid;border-width:14px 0 14px 23px;border-color:transparent transparent transparent #fff;margin-left:6px}
+  .film .speler iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .film .info{color:var(--soft);font-size:14px;margin:10px 0 0}
+  .film details{margin-top:14px;font-size:15px}
+  .film summary{cursor:pointer;color:var(--soft);display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;list-style:none;min-height:32px}
+  .film summary::-webkit-details-marker{display:none}
+  .film summary:hover,.film summary:focus-visible{color:var(--ink);border-color:var(--soft)}
+  .film ol{margin:12px 0 0;padding-inline-start:24px}
+  .film li{margin-bottom:6px}
+  .film li span{color:var(--soft)}
+  .film li.nu{font-weight:600}
+  .film li.nu::after{content:" · nu te zien";color:var(--acc);font-weight:600}
+  </style>
+  <div class="wrap film" id="filmpje" hidden>
+    <div class="box">
+      <p class="kop">Filmpje in de kijker</p>
+      <h2 id="film-titel"></h2>
+      <p class="bron" id="film-bron"></p>
+      <button class="speler" id="film-speler" type="button"></button>
+      <p class="info">Het filmpje wordt pas van YouTube geladen als je erop klikt. Elke twee weken staat hier een ander filmpje.</p>
+      <details>
+        <summary>Alle filmpjes</summary>
+        <ol id="film-lijst"></ol>
+      </details>
+    </div>
+  </div>
+  <script src="filmpjes.js"></script>
+  <script>
+  (()=>{
+    if(typeof FILMPJES==='undefined'||!FILMPJES.length)return;
+    const id=l=>{const m=String(l).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/);return m?m[1]:''};
+    const lijst=FILMPJES.map(f=>({id:id(f[0]),link:f[0],titel:f[1]||'Filmpje over valkerij',kanaal:f[2]||'',staand:/\/shorts\//.test(f[0])})).filter(f=>f.id);
+    if(!lijst.length)return;
+    const start=new Date((typeof FILMPJES_START!=='undefined'?FILMPJES_START:'2027-01-04')+'T00:00:00');
+    const dagen=(typeof FILMPJES_DAGEN!=='undefined'&&FILMPJES_DAGEN>0)?FILMPJES_DAGEN:14;
+    const verschil=Math.floor((new Date()-start)/864e5);
+    const nr=verschil<0?0:Math.floor(verschil/dagen)%lijst.length;
+    const f=lijst[nr];
+    const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    document.getElementById('film-titel').textContent=f.titel;
+    document.getElementById('film-bron').textContent=f.kanaal?'Een filmpje van '+f.kanaal:'';
+    const sp=document.getElementById('film-speler');
+    if(f.staand)sp.classList.add('staand');
+    sp.setAttribute('aria-label','Speel het filmpje "'+f.titel+'" af');
+    sp.innerHTML='<img src="https://i.ytimg.com/vi/'+f.id+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span>';
+    sp.addEventListener('click',()=>{const d=document.createElement('div');d.className=sp.className;d.style.cursor='default';d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+f.id+'?autoplay=1&rel=0" title="'+esc(f.titel)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';sp.replaceWith(d)},{once:true});
+    document.getElementById('film-lijst').innerHTML=lijst.map((x,i)=>'<li'+(i===nr?' class="nu"':'')+'><a href="'+esc(x.link)+'" target="_blank" rel="noopener">'+esc(x.titel)+'</a>'+(x.kanaal?' <span>· '+esc(x.kanaal)+'</span>':'')+'</li>').join('');
+    document.getElementById('filmpje').hidden=false;
+  })();
+  </script>
 </section>
 
 </main>
