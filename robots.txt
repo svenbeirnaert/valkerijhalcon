@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /handtekening.html
+
+Sitemap: https://valkerijhalcon.be/sitemap.xml
