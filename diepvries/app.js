@@ -60,6 +60,7 @@ const bewaarProduct = (id, p) => { const { id: _, ...d } = p; Opslag.zet('produc
 /* ---------- Schermen ---------- */
 const IC = {
   zoek: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
+  eten: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a3 3 0 0 0 6 0V3M8 3v18M18 21v-7h-3V8c0-3 1.5-5 3-5z"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.4"/><circle cx="8" cy="16" r="2.4"/></svg>',
   sluit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>'
 };
@@ -74,6 +75,7 @@ function teken() {
   if (!$('.podium')) {
     app.innerHTML = `
       <header class="kop"><div><h1>Onze diepvries</h1><p class="klein" id="stand"></p></div>
+        <button class="rond" data-doe="maaltijden" aria-label="Wat eten we? Maaltijden voorstellen" title="Wat eten we?">${IC.eten}</button>
         <button class="rond" data-doe="zoek" aria-label="Zoeken in de diepvries">${IC.zoek}</button>
         <button class="rond" data-doe="instellingen" aria-label="Instellingen">${IC.menu}</button></header>
       <div id="let"></div>
@@ -82,7 +84,7 @@ function teken() {
           <span class="bak" style="background-size:${100 / .708}% ${100 / h * 100}%;background-position:50% ${t / (100 - h) * 100}%"></span><span class="tape"></span></button>`).join('')}
         <div class="deur" role="button" tabindex="0" data-doe="deur"><i class="voor"></i><i class="achter"></i><span class="tik">Tik om te openen</span></div>
       </div></main>
-      <footer class="voet"><button class="knop hoofd" data-doe="nieuw">Iets erin leggen</button><button class="knop donker" data-doe="maaltijden">Wat eten we?</button></footer>`;
+      <footer class="voet"><button class="knop hoofd" data-doe="nieuw">Erin leggen</button><button class="knop donker" data-doe="uithalen">Eruit halen</button></footer>`;
   }
   $('#stand').textContent = `${ps.length} ${ps.length === 1 ? 'product' : 'producten'}${st ? '. ' + st : ''}`;
   $('#let').innerHTML = dring.length ? `<button class="waarschuw" data-doe="dringend" style="width:calc(100% - 32px)">${dring.length === 1 ? '1 product moet' : dring.length + ' producten moeten'} eerst op. Bekijken</button>` : '';
@@ -136,10 +138,11 @@ function toonDringend() {
   toonBlad('Eerst op te eten', `<p class="klein">Deze producten zijn binnen 14 dagen aan hun datum of erover. Bij -18 °C gaat het vooral om smaak en kwaliteit. Vertrouw je iets niet, gooi het dan weg.</p>` +
     lijstHtml(producten().filter(p => dagenTot(houd(p).datum) <= 14), 'Niets dringends.'), toonDringend);
 }
-function toonZoek() {
+function toonZoek(uit) {
+  uit = uit === true;
   const f = () => { const q = plat($('#q').value); $('#res').innerHTML = lijstHtml(producten().filter(p => plat(p.naam + ' ' + GROEPEN[p.groep].naam + ' ' + (p.nota || '')).includes(q)), producten().length ? 'Niets gevonden.' : 'De diepvries is nog leeg.'); };
   const q = $('#q') ? $('#q').value : '';
-  toonBlad('Alles in de diepvries', `<input id="q" type="search" placeholder="Zoek op naam of groep" aria-label="Zoeken" value="${esc(q)}"><div id="res"></div>`, () => $('#q') && f());
+  toonBlad(uit ? 'Wat haal je eruit?' : 'Alles in de diepvries', `<input id="q" type="search" placeholder="Zoek op naam of groep" aria-label="Zoeken" value="${esc(q)}"><div id="res"></div>`, () => $('#q') && f());
   $('#q').oninput = f; f();
 }
 
@@ -366,7 +369,7 @@ function toonInstellingen() {
 const DOE = {
   deur() { open = !open; teken(); },
   schuif: b => toonSchuif(+b.dataset.n), product: b => toonProduct(b.dataset.id), nieuw: b => toonForm(null, +b.dataset.n || 0), wijzig: b => toonForm(b.dataset.id),
-  zoek: toonZoek, dringend: toonDringend, instellingen: toonInstellingen, sluit, scan: startScan,
+  zoek: () => toonZoek(), uithalen: () => toonZoek(true), dringend: toonDringend, instellingen: toonInstellingen, sluit, scan: startScan,
   maaltijden() { personen = 0; toonMaaltijden(); }, meer: () => toonMaaltijden(true),
   async kopieer() { try { await navigator.clipboard.writeText(vraagVoorClaude()); meld2('Gekopieerd. Plak de vraag in Claude.'); } catch (e) { meld2('Kopiëren lukt niet op dit toestel.'); } },
   proef() { proef = true; Opslag.status = 'lokaal'; app.innerHTML = ''; teken(); }, aanmelden() { sluit(); tekenLogin(); },

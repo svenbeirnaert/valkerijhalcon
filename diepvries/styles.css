@@ -18,6 +18,8 @@ h2 { font-size: 1.25rem; font-weight: 750; letter-spacing: -.01em; }
 .kop, #let, .voet { position: relative; z-index: 2; }
 .kop { display: flex; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 16px 6px; }
 .kop > div { flex: 1; min-width: 0; }
+.kop h1 { white-space: nowrap; }
+@media (max-width: 370px) { .kop h1 { font-size: 1.1rem; } .kop { gap: 5px; } }
 .rond { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--wit); display: grid; place-items: center; flex: none; }
 .rond svg { width: 22px; height: 22px; }
 .waarschuw { margin: 4px 16px 0; padding: 10px 14px; border: 0; border-radius: 12px; background: #fff1dc; color: #6b3600; text-align: left; font-weight: 600; font-size: .94rem; min-height: 44px; }
