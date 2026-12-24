@@ -21,9 +21,9 @@ const leesGetal = s => { const n = parseFloat(String(s).replace(',', '.')); retu
 const EENHEDEN = ['g', 'kg', 'ml', 'l', 'porties', 'stuks'];
 const meerv = (n, e) => n === 1 ? ({ porties: 'portie', stuks: 'stuk' }[e] || e) : e;
 function hoeveel(p) {
-  if (!p.inhoud) return p.aantal + ' ×';
+  if (!p.inhoud) return getal(p.aantal) + ' ×';
   const i = getal(p.inhoud) + ' ' + meerv(p.inhoud, p.eenheid);
-  return p.aantal === 1 ? i : `${p.aantal} × ${i}`;
+  return p.aantal === 1 ? i : `${getal(p.aantal)} × ${i}`;
 }
 function houd(p) {
   if (p.verval) return { datum: p.verval, zeker: true };
@@ -152,43 +152,57 @@ function toonZoek(uit) {
 function toonProduct(id) {
   const p = Opslag.haal(id); if (!p) return sluit();
   const h = houd(p), b = bewaartijd(p.naam, p.groep);
-  const deel = p.inhoud > 1 || ['kg', 'l'].includes(p.eenheid) && p.inhoud;
   toonBlad(esc(p.naam), `
     <p>${esc(hoeveel(p))}, schuif ${p.schuif}<br>Ingevroren op ${toon(p.in)}<br>
       ${h.zeker ? `Vervaldatum ${toon(h.datum)}` : `Best opeten voor ${toon(h.datum)} <span class="klein">(${esc(b.wat)}: ${maandTekst(b.maanden)})</span>`}
       ${p.nota ? `<br>${esc(p.nota)}` : ''}</p>
     <form id="uit" class="blok" data-id="${esc(id)}"><h3>Eruit halen</h3>
-      ${p.aantal > 1 ? `<div class="veld"><label for="n">Hoeveel van de ${p.aantal}?</label>${stapper('n', 1, 1, p.aantal)}</div>` : ''}
-      <button class="knop donker" data-hoe="stuks">${p.aantal > 1 ? 'Dit aantal eruit halen' : 'Helemaal eruit halen'}</button>
-      ${deel ? `<div class="veld"><label for="d">Of een deel van ${p.aantal > 1 ? 'één verpakking' : 'de inhoud'} (${esc(p.eenheid)})</label><div class="rij"><input id="d" inputmode="decimal" placeholder="van de ${getal(p.inhoud)}"><button class="knop lijn vast" data-hoe="deel">Dit deel eruit</button></div></div>` : ''}
+      <div class="veld"><label for="n">Hoeveel haal je eruit? (er ${p.aantal === 1 ? 'is' : 'zijn'} ${getal(p.aantal)})</label>${stapper('n', Math.min(1, p.aantal), 0.5, p.aantal, 0.5)}<p class="klein" id="blijft" role="status"></p></div>
+      <button class="knop donker" data-hoe="stuks" id="uitknop"></button>
+      ${p.inhoud ? `<div class="veld"><label for="d">Of vul zelf in hoeveel ${esc(p.eenheid)}</label><div class="rij"><input id="d" inputmode="decimal" autocomplete="off" placeholder="van de ${getal(p.inhoud)}"><button class="knop lijn vast" data-hoe="deel">Dit eruit halen</button></div></div>` : ''}
       <p class="fout" id="uitfout" role="alert" hidden></p></form>
     <button class="knop lijn breed" data-doe="wijzig" data-id="${esc(id)}">Gegevens wijzigen of verplaatsen</button>`, null);
+  vernieuwUit();
+}
+// Wat blijft er over als je n stuks (mag ook een half zijn) eruit haalt?
+const rond3 = x => Math.round(x * 1000) / 1000;
+function naUithalen(p, n) {
+  const rest = rond3(p.aantal - n), heel = Math.floor(rest), stuk = rond3(rest - heel);
+  if (rest <= 0) return [];
+  if (!p.inhoud || !stuk) return [{ ...p, aantal: rest }];
+  const aangebroken = { ...p, aantal: 1, inhoud: rond3(p.inhoud * stuk) };
+  return heel ? [{ ...p, aantal: heel }, aangebroken] : [aangebroken];
+}
+function vernieuwUit() {
+  const f = $('#uit'), p = f && Opslag.haal(f.dataset.id); if (!p) return;
+  const n = leesGetal($('#n').value), goed = n > 0 && n <= p.aantal, rest = goed ? naUithalen(p, n) : [];
+  $('#blijft').textContent = !goed ? `Kies hoogstens ${getal(p.aantal)}.` : rest.length ? `Er blijft ${rest.map(hoeveel).join(' en ')} over.` : 'Er blijft niets over.';
+  $('#uitknop').textContent = goed && rest.length ? `${getal(n)} eruit halen` : 'Alles eruit halen';
+  $('#uitknop').disabled = !goed;
 }
 function haalUit(id, hoe) {
   const p = Opslag.haal(id); if (!p) return sluit();
   const oud = { ...p }, fout = t => { const f = $('#uitfout'); f.textContent = t; f.hidden = false; };
-  let nieuw = null, wat;
+  let n, wat;
   if (hoe === 'deel') {
-    const d = leesGetal($('#d').value);
+    const d = leesGetal($('#d').value), max = rond3(p.inhoud * p.aantal);
     if (!d) return fout('Vul in hoeveel je eruit haalt.');
-    if (d >= p.inhoud) return fout(`Er zit ${getal(p.inhoud)} ${p.eenheid} in. Haal je alles, gebruik dan de knop hierboven.`);
-    const rest = Math.round((p.inhoud - d) * 1000) / 1000;
-    if (p.aantal > 1) { nieuw = nieuwId(); bewaarProduct(nieuw, { ...p, aantal: 1, inhoud: rest }); bewaarProduct(id, { ...p, aantal: p.aantal - 1 }); }
-    else bewaarProduct(id, { ...p, inhoud: rest });
-    wat = `${getal(d)} ${p.eenheid}`;
+    if (d > max) return fout(`Er zit maar ${getal(max)} ${p.eenheid} in.`);
+    n = d / p.inhoud; wat = `${getal(d)} ${p.eenheid}`;
   } else {
-    const n = $('#n') ? Math.round(leesGetal($('#n').value)) : 1;
-    if (n < 1 || n > p.aantal) return fout(`Kies een aantal van 1 tot ${p.aantal}.`);
-    if (n === p.aantal) { const { id: _, ...d } = p; Opslag.zet('product', id, d, true); }
-    else bewaarProduct(id, { ...p, aantal: p.aantal - n });
-    wat = p.aantal > 1 ? n + ' ×' : '';
+    n = leesGetal($('#n').value);
+    if (!n || n > p.aantal) return fout(`Kies hoogstens ${getal(p.aantal)}.`);
+    wat = n === 1 && p.aantal === 1 ? '' : getal(n) + ' ×';
   }
+  const rest = naUithalen(p, n), nieuw = rest[1] ? nieuwId() : null;
+  if (rest[0]) bewaarProduct(id, rest[0]); else { const { id: _, ...d } = p; Opslag.zet('product', id, d, true); }
+  if (nieuw) bewaarProduct(nieuw, rest[1]);
   sluit();
   meld(`${wat} ${p.naam} eruit gehaald`.trim(), () => { bewaarProduct(id, oud); if (nieuw) Opslag.zet('product', nieuw, Opslag.recs[nieuw].data, true); });
 }
 
 /* ---------- Erin leggen / wijzigen ---------- */
-const stapper = (id, v, min, max) => `<div class="stap"><button type="button" data-stap="-1" data-voor="${id}" aria-label="Minder">−</button><input id="${id}" name="${id}" type="number" inputmode="numeric" value="${v}" min="${min}" max="${max}" step="1"><button type="button" data-stap="1" data-voor="${id}" aria-label="Meer">+</button></div>`;
+const stapper = (id, v, min, max, stap = 1) => `<div class="stap"><button type="button" data-stap="-1" data-voor="${id}" aria-label="Minder">−</button><input id="${id}" name="${id}" type="text" inputmode="decimal" autocomplete="off" value="${getal(v)}" data-min="${min}" data-max="${max}" data-grootte="${stap}"><button type="button" data-stap="1" data-voor="${id}" aria-label="Meer">+</button></div>`;
 let form = null;
 function toonForm(id, schuif) {
   const p = id ? Opslag.haal(id) : null;
@@ -196,9 +210,9 @@ function toonForm(id, schuif) {
   const v = p || { naam: '', groep: '', aantal: 1, inhoud: '', eenheid: 'g', in: vandaag(), verval: '', nota: '', schuif: schuif || 0 };
   const namen = [...new Set(Object.values(Opslag.recs).filter(r => r.kind === 'product').map(r => r.data.naam))].sort();
   toonBlad(p ? 'Wijzigen' : 'Iets erin leggen', `<form id="form" novalidate class="inhoud" style="padding:0;overflow:visible">
-    <div class="veld"><label for="naam">Wat is het?</label><div class="rij"><input id="naam" name="naam" list="namen" autocomplete="off" value="${esc(v.naam)}" placeholder="bv. gehakt, zalm, spinazie"><button type="button" class="knop lijn vast" data-doe="scan">Scan barcode</button></div>
+    <div class="veld"><label for="naam">Wat is het?</label><div class="rij"><input id="naam" name="naam" enterkeyhint="done" list="namen" autocomplete="off" value="${esc(v.naam)}" placeholder="bv. gehakt, zalm, spinazie"><button type="button" class="knop lijn vast" data-doe="scan">Scan barcode</button></div>
       <datalist id="namen">${namen.map(n => `<option value="${esc(n)}">`).join('')}</datalist><div id="scanplek"></div></div>
-    <fieldset class="veld"><legend>Productgroep</legend><div class="chips">${Object.entries(GROEPEN).map(([k, g]) => `<div class="chip" style="--g:${g.kleur}"><input type="radio" name="groep" id="g-${k}" value="${k}" ${v.groep === k ? 'checked' : ''}><span>${g.naam}</span></div>`).join('')}</div></fieldset>
+    <fieldset class="veld"><legend>Productgroep</legend><div class="chips">${Object.entries(GROEPEN).map(([k, g]) => `<label class="chip" style="--g:${g.kleur}"><input type="radio" name="groep" id="g-${k}" value="${k}" ${v.groep === k ? 'checked' : ''}><span>${g.naam}</span></label>`).join('')}</div></fieldset>
     <div class="veld"><div class="rij"><div class="veld"><label for="aantal">Aantal</label>${stapper('aantal', v.aantal, 1, 99)}</div>
       <div class="veld"><label for="inhoud">Inhoud per stuk</label><div class="rij" style="gap:6px"><input id="inhoud" name="inhoud" inputmode="decimal" value="${v.inhoud ? getal(v.inhoud) : ''}" placeholder="bv. 500"><select name="eenheid" aria-label="Eenheid">${EENHEDEN.map(e => `<option ${v.eenheid === e ? 'selected' : ''}>${e}</option>`).join('')}</select></div></div></div></div>
     <div class="veld"><label for="in">Ingevroren op</label><input id="in" name="in" type="date" value="${v.in}" max="${vandaag()}"></div>
@@ -208,7 +222,6 @@ function toonForm(id, schuif) {
     <p class="fout" id="fout" role="alert" hidden></p>
     <button class="knop hoofd breed" id="klaar"></button></form>`);
   vernieuwForm();
-  if (!p) $('#naam').focus();
 }
 function vernieuwForm(wat) {
   const f = $('#form'); if (!f) return;
@@ -227,7 +240,7 @@ function vernieuwForm(wat) {
   $('#klaar').textContent = form.id ? 'Bewaren' : f.schuif.value ? `In schuif ${f.schuif.value} leggen` : 'In de diepvries leggen';
 }
 function bewaarForm() {
-  const f = $('#form'), naam = f.naam.value.trim(), aantal = Math.round(leesGetal(f.aantal.value));
+  const f = $('#form'), naam = f.naam.value.trim(), aantal = Math.min(99, rond3(leesGetal(f.aantal.value)));
   const fout = !naam ? ['Vul in wat het is.', f.naam] : !f.groep.value ? ['Kies een productgroep.', $('#g-bereid')] : !aantal ? ['Vul een aantal in.', f.aantal] : !f.in.value ? ['Vul in wanneer je het ingevroren hebt.', f.in] : !f.schuif.value ? ['Kies een schuif.', $('.kiesschuif input')] : null;
   if (fout) { $('#fout').textContent = fout[0]; $('#fout').hidden = false; fout[1].focus(); return; }
   const id = form.id || nieuwId(), p = { naam: naam.slice(0, 120), groep: f.groep.value, aantal, inhoud: leesGetal(f.inhoud.value), eenheid: f.eenheid.value, in: f.in.value, verval: f.verval.value, schuif: +f.schuif.value, nota: f.nota.value.trim().slice(0, 300) };
@@ -386,14 +399,18 @@ const DOE = {
 function meld2(t) { const b = $('[data-doe=kopieer]'); if (b) b.textContent = t; }
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-stap]');
-  if (s) { const i = $('#' + s.dataset.voor); i.value = Math.min(+i.max, Math.max(+i.min, (Math.round(+i.value) || 0) + +s.dataset.stap)); i.dispatchEvent(new Event('change', { bubbles: true })); return; }
+  if (s) { const i = $('#' + s.dataset.voor); const g = +i.dataset.grootte, w = leesGetal(i.value) + s.dataset.stap * g; i.value = getal(Math.min(+i.dataset.max, Math.max(Math.min(+i.dataset.min, +i.dataset.max), Math.round(w / g) * g))); i.dispatchEvent(new Event('change', { bubbles: true })); return; }
   const b = e.target.closest('[data-doe]'); if (b) DOE[b.dataset.doe](b);
 });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('deur')) { e.preventDefault(); DOE.deur(); } });
-document.addEventListener('input', e => { if (e.target.id === 'naam') vernieuwForm('naam'); });
+document.addEventListener('keydown', e => {
+  // Enter bij de naam sluit het toetsenbord, maar bewaart nog niet.
+  if (e.key === 'Enter' && e.target.id === 'naam') { e.preventDefault(); return e.target.blur(); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('deur')) { e.preventDefault(); DOE.deur(); } });
+document.addEventListener('input', e => { if (e.target.id === 'naam') vernieuwForm('naam'); if (e.target.id === 'n') vernieuwUit(); });
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.id === 'pers') { personen = Math.min(20, Math.max(1, Math.round(+t.value) || 1)); return toonMaaltijden('houd'); }
+  if (t.id === 'pers') { personen = Math.min(20, Math.max(1, Math.round(leesGetal(t.value)) || 1)); return toonMaaltijden('houd'); }
+  if (t.id === 'n') vernieuwUit();
   if (!t.closest('#form')) return;
   if (t.name === 'groep') form.groepZelf = true;
   if (t.name === 'schuif') form.schuifZelf = true;
@@ -405,7 +422,7 @@ document.addEventListener('submit', async e => {
   if (f.id === 'uit') haalUit(f.dataset.id, document.activeElement.id === 'd' ? 'deel' : e.submitter ? e.submitter.dataset.hoe : 'stuks');
   if (f.id === 'inst') {
     const vakken = {}; Object.keys(GROEPEN).forEach(k => vakken[k] = f['s-' + k].value.split(',').map(Number));
-    Opslag.zet('instelling', 'instellingen', { personen: Math.min(20, Math.max(1, +f.personen.value || 3)), thuis: f.thuis.value.trim(), vakken });
+    Opslag.zet('instelling', 'instellingen', { personen: Math.min(20, Math.max(1, Math.round(leesGetal(f.personen.value)) || 3)), thuis: f.thuis.value.trim(), vakken });
     sluit(); meld('Bewaard');
   }
   if (f.id === 'login') {
@@ -417,6 +434,13 @@ document.addEventListener('submit', async e => {
     } catch (x) { tekenLogin(x.code === 'PGRST202' ? 'De gedeelde opslag staat nog niet klaar. Voer eerst het databasescript uit in Supabase.' : 'Geen verbinding met de gedeelde opslag. Probeer het straks opnieuw.'); }
   }
 });
+
+// iPhone: na het toetsenbord blijft de pagina soms verschoven staan, zodat tikken
+// naast de knop terechtkomt. Zet ze dan terug op haar plaats.
+const typt = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) && !['radio', 'checkbox'].includes(document.activeElement.type);
+const rechtzetten = () => { if (!typt() && (window.scrollY || window.scrollX || window.visualViewport?.offsetTop)) window.scrollTo(0, 0); };
+document.addEventListener('focusout', () => [50, 300, 600].forEach(ms => setTimeout(rechtzetten, ms)));
+window.visualViewport?.addEventListener('resize', () => setTimeout(rechtzetten, 50));
 
 Opslag.laad();
 Opslag.luister = () => {

@@ -57,10 +57,10 @@ h2 { font-size: 1.25rem; font-weight: 750; letter-spacing: -.01em; }
 @media (max-width: 370px), (max-height: 620px) { .tape { font-size: .66rem; padding: 2px 5px; gap: 4px; } .tape b { font-size: .66rem; min-width: 16px; padding: 0 4px; } }
 
 /* Bladen */
-dialog { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 640px; max-height: 92dvh; border-radius: 20px 20px 0 0; background: var(--wit); color: var(--inkt); overflow: hidden; }
+dialog { position: absolute; inset: 0; height: fit-content; border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 640px; max-height: 92dvh; border-radius: 20px 20px 0 0; background: var(--wit); color: var(--inkt); overflow: hidden; }
 dialog[open] { display: flex; flex-direction: column; animation: op .28s cubic-bezier(.2,.8,.2,1); }
 dialog::backdrop { background: #12191c80; }
-@keyframes op { from { transform: translateY(60px); opacity: 0; } }
+@keyframes op { from { opacity: 0; } }
 .bladkop { display: flex; align-items: center; gap: 10px; padding: 14px 12px 10px 20px; }
 .bladkop h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .bladkop .rond { background: var(--ijs); }
@@ -81,21 +81,19 @@ input, select, textarea { width: 100%; min-width: 0; min-height: 48px; border: 1
 textarea { min-height: 76px; resize: vertical; }
 .rij { display: flex; gap: 10px; } .rij > * { flex: 1; min-width: 0; } .rij > .vast { flex: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { position: relative; }
-.chip input { position: absolute; inset: 0; opacity: 0; min-height: 0; height: 100%; cursor: pointer; }
-.chip span { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 13px; border-radius: 20px; background: var(--ijs); font-size: .94rem; font-weight: 550; }
+.chip { position: relative; display: inline-flex; cursor: pointer; touch-action: manipulation; }
+.chip input, .kiesschuif input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
+.chip span { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 14px; border-radius: 22px; background: var(--ijs); font-size: .94rem; font-weight: 550; }
 .chip span::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--g); }
 .chip input:checked + span { background: var(--grafiet); color: #fff; }
 .chip input:focus-visible + span { outline: 3px solid #2f6f9f; outline-offset: 2px; }
 .stap { display: flex; align-items: center; border: 1.5px solid var(--lijn); border-radius: 11px; background: #fff; overflow: hidden; }
 .stap button { width: 46px; height: 46px; border: 0; background: var(--ijs); font-size: 1.4rem; flex: none; }
-.stap input { border: 0; border-radius: 0; text-align: center; min-height: 46px; padding: 0 4px; -moz-appearance: textfield; appearance: textfield; }
-.stap input::-webkit-inner-spin-button { display: none; }
+.stap input { border: 0; border-radius: 0; text-align: center; min-height: 46px; padding: 0 4px; }
 .kiesschuif { display: grid; gap: 6px; }
-.kiesschuif label { position: relative; display: flex; align-items: center; gap: 10px; background: linear-gradient(#e6edef, #d6e0e3); border-top: 3px solid #a9b6ba; border-radius: 4px; padding: 7px 12px; min-height: 44px; font-size: .94rem; }
+.kiesschuif label { cursor: pointer; touch-action: manipulation; position: relative; display: flex; align-items: center; gap: 10px; background: linear-gradient(#e6edef, #d6e0e3); border-top: 3px solid #a9b6ba; border-radius: 4px; padding: 7px 12px; min-height: 44px; font-size: .94rem; }
 .kiesschuif label.groot { min-height: 58px; }
 .kiesschuif label.smal { width: 82%; justify-self: center; }
-.kiesschuif input { position: absolute; inset: 0; opacity: 0; height: 100%; min-height: 0; cursor: pointer; }
 .kiesschuif label:has(:checked) { background: var(--groen); border-top-color: #174a2e; color: #fff; }
 .kiesschuif label:has(:focus-visible) { outline: 3px solid #2f6f9f; outline-offset: 2px; }
 .kiesschuif b { width: 1.2em; } .kiesschuif span { flex: 1; } .kiesschuif em { font-style: normal; font-weight: 700; font-size: .85rem; }
@@ -117,7 +115,7 @@ textarea { min-height: 76px; resize: vertical; }
 #scan video { width: 100%; height: 100%; object-fit: cover; }
 #scan::after { content: ''; position: absolute; inset: 30% 12%; border: 3px solid #fff; border-radius: 10px; }
 
-#melding { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--grafiet); color: #fff; padding: 10px 12px 10px 18px; border-radius: 14px; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 32px); z-index: 20; }
+#melding { position: absolute; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--grafiet); color: #fff; padding: 10px 12px 10px 18px; border-radius: 14px; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 32px); z-index: 20; }
 #melding[hidden] { display: none; }
 #melding button { white-space: nowrap; border: 0; background: #ffffff26; color: #fff; border-radius: 9px; font-weight: 700; padding: 8px 12px; min-height: 40px; }
 
