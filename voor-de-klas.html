@@ -239,6 +239,20 @@ if(document.getElementById('form'))document.getElementById('form').addEventListe
  document.getElementById('note').textContent='Opent uw e-mailprogramma niet? Mail dan rechtstreeks naar info@valkerijhalcon.be.'});
 }
 </script>
+<script>
+/* Downloadteller: telt klikken op de downloads van deze pagina in Supabase (Halcon). Er wordt niets over de bezoeker opgeslagen, alleen +1 per bestand. */
+(function(){
+  var URL_='https://xvizvfdeyzrgotexunlx.supabase.co/rest/v1/rpc/tel_download', KEY='sb_publishable_D5xe1HUndnx4EjtJaZUF7w_YO47EdxO';
+  var map={'Roofvogels-en-uilen-in-Vlaanderen.pdf':'roofvogels-vlaanderen','Slechtvalk-infographic.pdf':'slechtvalk','Woestijnbuizerd-infographic.pdf':'woestijnbuizerd','Roofvogels-en-uilen-in-Vlaanderen.mp4':'filmpje','Valkerij-Halcon-flyer.pdf':'flyer'};
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="downloads/"]'); if(!a)return;
+    var h=a.getAttribute('href'), slug=null;
+    for(var k in map){ if(h.slice(-k.length)===k){ slug=map[k]; break; } }
+    if(!slug)return;
+    try{ fetch(URL_,{method:'POST',keepalive:true,headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({p_slug:slug})}).catch(function(){}); }catch(err){}
+  });
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d45c1b1fcd61403e93ffb72c43370fde"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
