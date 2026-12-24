@@ -68,10 +68,10 @@ const IC = {
 };
 // Plaats van elk vak op de foto, in % van de vriezer
 const VAKKEN = [[7.1, 11.8], [18.9, 11.7], [30.8, 11.5], [42.6, 16], [59, 11.5], [70.7, 11.5], [82.3, 11.6]];
-let open = false, proef = false, uitSchuif = 0;
+let open = false, proef = false, wilLogin = false, uitSchuif = 0;
 
 function teken() {
-  if (!Opslag.token && !proef && !producten().length || Opslag.status === 'uitgelogd') return tekenLogin();
+  if (wilLogin || !Opslag.token && !proef && !producten().length || Opslag.status === 'uitgelogd') { if (!$('#login')) tekenLogin(); return; }
   const ps = producten(), dring = ps.filter(p => dagenTot(houd(p).datum) <= 14);
   const st = { ok: '', lokaal: 'Alleen op dit toestel', offline: 'Geen verbinding, wijzigingen worden later gedeeld' }[Opslag.status];
   if (!$('.podium')) {
@@ -105,8 +105,8 @@ function tekenLogin(fout) {
     <div class="veld"><label for="ww">Jullie gedeeld wachtwoord</label><input id="ww" type="password" autocomplete="current-password" required></div>
     ${fout ? `<p class="fout" role="alert">${esc(fout)}</p>` : ''}
     <button class="knop hoofd">Aanmelden</button>
-    <button class="knop lijn" type="button" data-doe="proef">Eerst uitproberen op dit toestel</button>
-    <p class="klein">Je blijft aangemeld op dit toestel. Wat je tijdens het uitproberen invult, wordt bij het aanmelden mee gedeeld.</p></form>`;
+    <button class="knop lijn" type="button" data-doe="proef">${producten().length ? 'Terug naar de diepvries' : 'Eerst uitproberen op dit toestel'}</button>
+    <p class="klein">Je blijft aangemeld op dit toestel. ${producten().length ? 'Wat je al ingevuld hebt, blijft staan en wordt na het aanmelden gedeeld.' : 'Wat je tijdens het uitproberen invult, wordt bij het aanmelden mee gedeeld.'}</p></form>`;
 }
 
 /* ---------- Bladen ---------- */
@@ -375,7 +375,7 @@ const DOE = {
   zoek: () => toonZoek(), uithalen: () => toonZoek(true), dringend: toonDringend, instellingen: toonInstellingen, sluit, scan: startScan,
   maaltijden() { personen = 0; toonMaaltijden(); }, meer: () => toonMaaltijden(true),
   async kopieer() { try { await navigator.clipboard.writeText(vraagVoorClaude()); meld2('Gekopieerd. Plak de vraag in Claude.'); } catch (e) { meld2('Kopiëren lukt niet op dit toestel.'); } },
-  proef() { proef = true; Opslag.status = 'lokaal'; app.innerHTML = ''; teken(); }, aanmelden() { sluit(); tekenLogin(); },
+  proef() { proef = true; wilLogin = false; Opslag.status = 'lokaal'; app.innerHTML = ''; teken(); }, aanmelden() { wilLogin = true; sluit(); teken(); },
   async uitloggen() {
     const n = Object.keys(Opslag.vuil).length;
     if (n && !confirm('Er zijn wijzigingen die nog niet gedeeld zijn. Die gaan verloren als je nu afmeldt. Toch afmelden?')) return;
@@ -413,7 +413,7 @@ document.addEventListener('submit', async e => {
     try {
       const r = await Opslag.login($('#ww').value);
       if (r) return tekenLogin(r === 'geblokkeerd' ? 'Te veel foute pogingen. Probeer het over een kwartier opnieuw.' : 'Dat wachtwoord klopt niet.');
-      app.innerHTML = ''; teken();
+      wilLogin = false; app.innerHTML = ''; teken();
     } catch (x) { tekenLogin(x.code === 'PGRST202' ? 'De gedeelde opslag staat nog niet klaar. Voer eerst het databasescript uit in Supabase.' : 'Geen verbinding met de gedeelde opslag. Probeer het straks opnieuw.'); }
   }
 });

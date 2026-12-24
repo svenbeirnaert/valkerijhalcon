@@ -1,4 +1,4 @@
-const CACHE = 'diepvries-v3';
+const CACHE = 'diepvries-v4';
 const FILES = ['./', 'styles.css', 'config.js', 'kennis.js', 'recepten.js', 'opslag.js', 'app.js', 'manifest.webmanifest',
   'img/binnen.webp', 'img/deur-binnen.webp', 'img/deur-buiten.webp', 'img/icoon-192.png', 'vendor/figtree.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
