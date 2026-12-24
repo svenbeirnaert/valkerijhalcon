@@ -251,6 +251,18 @@ if(document.getElementById('form'))document.getElementById('form').addEventListe
     if(!slug)return;
     try{ fetch(URL_,{method:'POST',keepalive:true,headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({p_slug:slug})}).catch(function(){}); }catch(err){}
   });
+  /* Aantal tonen: de database geeft alleen bestanden terug met minstens 10 downloads. */
+  try{
+    fetch('https://xvizvfdeyzrgotexunlx.supabase.co/rest/v1/rpc/download_aantallen',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:'{}'})
+    .then(function(r){return r.ok?r.json():[]}).then(function(rijen){
+      rijen.forEach(function(r){
+        for(var k in map){ if(map[k]!==r.slug)continue;
+          var a=document.querySelector('a[download][href$="'+k+'"]'); var m=a&&a.closest('.txt')&&a.closest('.txt').querySelector('.meta');
+          if(m&&!m.querySelector('.teller')){ var sp=document.createElement('span'); sp.className='teller'; sp.textContent=' · '+Number(r.aantal).toLocaleString('nl-BE')+' keer gedownload'; m.appendChild(sp); }
+        }
+      });
+    }).catch(function(){});
+  }catch(err){}
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d45c1b1fcd61403e93ffb72c43370fde"}'></script><!-- End Cloudflare Web Analytics -->
