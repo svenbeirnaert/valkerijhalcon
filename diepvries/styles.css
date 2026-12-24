@@ -94,6 +94,7 @@ textarea { min-height: 76px; resize: vertical; }
 .kiesschuif { display: grid; gap: 6px; }
 .kiesschuif label { position: relative; display: flex; align-items: center; gap: 10px; background: linear-gradient(#e6edef, #d6e0e3); border-top: 3px solid #a9b6ba; border-radius: 4px; padding: 7px 12px; min-height: 44px; font-size: .94rem; }
 .kiesschuif label.groot { min-height: 58px; }
+.kiesschuif label.smal { width: 82%; justify-self: center; }
 .kiesschuif input { position: absolute; inset: 0; opacity: 0; height: 100%; min-height: 0; cursor: pointer; }
 .kiesschuif label:has(:checked) { background: var(--groen); border-top-color: #174a2e; color: #fff; }
 .kiesschuif label:has(:focus-visible) { outline: 3px solid #2f6f9f; outline-offset: 2px; }

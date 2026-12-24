@@ -2,17 +2,19 @@
 // Bewaartijden zijn richtwaarden voor de beste kwaliteit bij -18 °C.
 // Bronnen: VRT NWS (28/11/2023), Testaankoop "Invriezen", Voedingscentrum via Radar, BORA (room).
 const GROEPEN = {
-  bereid:    { naam: 'Bereid gerecht',      kort: 'Bereid',      maanden: 3,  schuif: 3, kleur: '#c4622d' },
-  soep:      { naam: 'Soep & saus',         kort: 'Soep & saus', maanden: 3,  schuif: 3, kleur: '#d39a2a' },
-  vlees:     { naam: 'Vlees',               kort: 'Vlees',       maanden: 4,  schuif: 6, kleur: '#a8323e' },
-  gevogelte: { naam: 'Gevogelte',           kort: 'Gevogelte',   maanden: 9,  schuif: 6, kleur: '#d9857b' },
-  vis:       { naam: 'Vis & zeevruchten',   kort: 'Vis',         maanden: 3,  schuif: 7, kleur: '#2f6f9f' },
-  groenten:  { naam: 'Groenten & kruiden',  kort: 'Groenten',    maanden: 12, schuif: 4, kleur: '#3f7f46' },
-  fruit:     { naam: 'Fruit',               kort: 'Fruit',       maanden: 12, schuif: 1, kleur: '#8c3f7d' },
-  brood:     { naam: 'Brood & gebak',       kort: 'Brood',       maanden: 1,  schuif: 2, kleur: '#9a6b3b' },
-  snacks:    { naam: 'Frietjes & snacks',   kort: 'Snacks',      maanden: 6,  schuif: 5, kleur: '#b8860b' },
-  ijs:       { naam: 'IJs & dessert',       kort: 'IJs',         maanden: 12, schuif: 1, kleur: '#4d9aa8' },
-  andere:    { naam: 'Andere',              kort: 'Andere',      maanden: 3,  schuif: 5, kleur: '#6a7478' }
+  bereid:    { naam: 'Bereid gerecht',      kort: 'Bereid',      maanden: 3,  schuif: [1, 2], kleur: '#c4622d' },
+  soep:      { naam: 'Soep & saus',         kort: 'Soep & saus', maanden: 3,  schuif: [1], kleur: '#d39a2a' },
+  vlees:     { naam: 'Vlees',               kort: 'Vlees',       maanden: 4,  schuif: [6], kleur: '#a8323e' },
+  gevogelte: { naam: 'Gevogelte',           kort: 'Gevogelte',   maanden: 9,  schuif: [6], kleur: '#d9857b' },
+  vis:       { naam: 'Vis & zeevruchten',   kort: 'Vis',         maanden: 3,  schuif: [6], kleur: '#2f6f9f' },
+  groenten:  { naam: 'Groenten & kruiden',  kort: 'Groenten',    maanden: 12, schuif: [4], kleur: '#3f7f46' },
+  fruit:     { naam: 'Fruit',               kort: 'Fruit',       maanden: 12, schuif: [7], kleur: '#8c3f7d' },
+  brood:     { naam: 'Brood & gebak',       kort: 'Brood',       maanden: 1,  schuif: [3], kleur: '#9a6b3b' },
+  snacks:    { naam: 'Snacks',              kort: 'Snacks',      maanden: 6,  schuif: [3], kleur: '#b8860b' },
+  aardappel: { naam: 'Aardappel & friet',   kort: 'Aardappel',   maanden: 6,  schuif: [5], kleur: '#c9a227' },
+  ijsblok:   { naam: 'IJsblokjes',          kort: 'IJsblokjes',  maanden: 12, schuif: [2], kleur: '#7fb7c9' },
+  ijs:       { naam: 'IJs & dessert',       kort: 'IJs',         maanden: 12, schuif: [7], kleur: '#4d9aa8' },
+  andere:    { naam: 'Andere',              kort: 'Andere',      maanden: 3,  schuif: [3], kleur: '#6a7478' }
 };
 const AANTAL_SCHUIVEN = 7;
 
@@ -20,19 +22,20 @@ const plat = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u030
 
 // Eerste regel die past, wint. [patroon, groep, maanden, omschrijving]
 const REGELS = [
+  [/(vlees|kip|vis|zalm|bal|worst|konijn|rosbief).* (met|in) .*(saus|puree|rijst|frit|friet|aardappel)/, 'bereid', 3, 'Bereide gerechten'],
   [/visstick|fishstick/, 'vis', 6, 'Vissticks'],
   [/groenteburger|veggie|vegetarisch/, 'snacks', 6, 'Snacks'],
-  [/nugget|kroket|frikandel|bitterbal|loempia|mini.?snack|snack|kaasbal|onion ring|uienring/, 'snacks', 6, 'Snacks'],
-  [/\bfriet|\bfrit|patat|aardappel|rosti|pommes|wedges/, 'snacks', 6, 'Aardappelproducten'],
+  [/(kaas|garnaal|garnalen|vlees|kip|kippen|kalfs|groente)[ -]?kroket|nugget|frikandel|bitterbal|loempia|mini.?snack|snack|kaasbal|onion ring|uienring/, 'snacks', 6, 'Snacks'],
+  [/kroket|\bfriet|\bfrit|patat|aardappel|rosti|pommes|wedges|\bpuree\b/, 'aardappel', 6, 'Aardappelproducten'],
   [/soep(?!groente|bal)|bouillon|bisque|\bfond\b/, 'soep', 3, 'Soep'],
-  [/(vlees|kip|vis|zalm|bal|worst|konijn|rosbief).* (met|in) .*(saus|puree|rijst|frit|friet|aardappel)/, 'bereid', 3, 'Bereide gerechten'],
   [/stoof(?!vlees)|stoverij|carbonade|lasagne|lasagna|vol.?au.?vent|videe|koninginnenhapje|blanquette|curry|chili|ovenschotel|goulash|moussaka|cannelloni|ravioli|tortellini|hutsepot|waterzooi|gebakken rijst|nasi|bami|paella|couscous|quiche|bal(len|letjes)? in|bereid|maaltijd|restje|kliekje|hachis|parmentier|stamppot|macaroni|spaghetti met|pasta met|tajine|ragout|risotto/, 'bereid', 3, 'Bereide gerechten'],
   [/bolognaise|bolognese|spaghettisaus|pastasaus|saus|pesto|tomatensaus/, 'soep', 3, 'Saus'],
   [/pizzadeeg|brooddeeg/, 'brood', 3, 'Rauw brood- of pizzadeeg'],
   [/bladerdeeg|kruimeldeeg|taartdeeg|filodeeg|deeg/, 'brood', 6, 'Deeg'],
   [/pizza|flammkuchen|tarte flambee/, 'bereid', 3, 'Bereide gerechten'],
+  [/ijsblok/, 'ijsblok', 12, 'IJsblokjes'],
   [/ijsbergsla/, 'groenten', 12, 'Groenten'],
-  [/\bijs\b|ijsje|roomijs|ijstaart|sorbet|frisco|magnum|ijsblok|ijslolly|waterijs/, 'ijs', 12, 'IJs'],
+  [/\bijs\b|ijsje|roomijs|ijstaart|sorbet|frisco|magnum|ijslolly|waterijs/, 'ijs', 12, 'IJs'],
   [/slagroomtaart|roomtaart|boterroom|eclair|soes|tiramisu|bavarois/, 'ijs', 1, 'Gebak met room'],
   [/fruittaart|appeltaart/, 'brood', 3, 'Fruittaart'],
   [/pannenkoek|pannekoek|koekje|wafel/, 'brood', 6, 'Koekjes en pannenkoeken'],
@@ -90,7 +93,7 @@ function trefwoorden(naam, groep) {
   // Een kant-en-klaar gerecht is geen ingrediënt: "kippensoep" is geen kip.
   if (groep === 'bereid' && !/^(gekookte )?rijst/.test(n)) return uit;
   if (groep === 'soep') return ['bolognese', 'tomatensaus', 'pesto'].filter(t => TREFWOORDEN[t].test(n));
-  if (groep === 'snacks') return ['friet', 'kroket', 'puree', 'aardappel', 'nugget'].filter(t => TREFWOORDEN[t].test(n));
+  if (groep === 'snacks' || groep === 'aardappel') return ['friet', 'kroket', 'puree', 'aardappel', 'nugget'].filter(t => TREFWOORDEN[t].test(n));
   for (const t in TREFWOORDEN) if (TREFWOORDEN[t].test(n)) uit.push(t);
   return uit;
 }

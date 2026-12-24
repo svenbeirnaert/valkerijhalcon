@@ -37,22 +37,24 @@ function dagHtml(p) {
 }
 
 /* ---------- Gegevens ---------- */
-const producten = () => Opslag.lijst('product');
+const producten = () => Opslag.lijst('product').map(p => {
+  // Frietjes en kroketten zaten vroeger bij de snacks.
+  const h = p.groep === 'snacks' && herken(p.naam);
+  return h && h.groep === 'aardappel' ? { ...p, groep: 'aardappel' } : p;
+});
 const opDatum = (a, b) => houd(a).datum < houd(b).datum ? -1 : 1;
-const instel = () => ({ personen: 3, thuis: 'peper, zout, olie, boter', schuiven: {}, ...(Opslag.haal('instellingen') || {}) });
-const vasteSchuif = g => instel().schuiven[g] || GROEPEN[g].schuif;
+const instel = () => ({ personen: 3, thuis: 'peper, zout, olie, boter', vakken: {}, ...(Opslag.haal('instellingen') || {}) });
+const vasteSchuiven = g => instel().vakken[g] || GROEPEN[g].schuif;
 const schuifNaam = n => {
-  const g = Object.keys(GROEPEN).filter(k => k !== 'andere' && vasteSchuif(k) === n).map(k => GROEPEN[k].kort);
+  const g = Object.keys(GROEPEN).filter(k => k !== 'andere' && vasteSchuiven(k).includes(n)).map(k => GROEPEN[k].kort);
   return g.join(', ') || 'Vrij';
 };
-// Soortgelijke producten samen: waar ligt deze groep nu al het meest?
+// Soortgelijke producten samen, in de vaste schuif van hun groep.
+// Zijn er twee schuiven voor een groep, dan die waar nu het minst ligt.
 function suggestie(groep, zonder) {
-  const tel = {};
-  producten().filter(p => p.groep === groep && p.id !== zonder).forEach(p => tel[p.schuif] = (tel[p.schuif] || 0) + 1);
-  const vast = vasteSchuif(groep), hoog = Math.max(0, ...Object.values(tel));
-  if (!hoog) return { schuif: vast, reden: `Vaste plaats voor ${GROEPEN[groep].naam.toLowerCase()}.` };
-  const beste = tel[vast] === hoog ? vast : +Object.keys(tel).find(k => tel[k] === hoog);
-  return { schuif: beste, reden: `Hier ${hoog === 1 ? 'ligt' : 'liggen'} al ${hoog} ${hoog === 1 ? 'product' : 'producten'} uit de groep ${GROEPEN[groep].naam.toLowerCase()}.` };
+  const ps = producten().filter(p => p.id !== zonder), vast = vasteSchuiven(groep), tel = n => ps.filter(p => p.schuif === n).length;
+  const schuif = vast.reduce((a, b) => tel(b) < tel(a) ? b : a), naam = GROEPEN[groep].naam.toLowerCase();
+  return { schuif, reden: vast.length > 1 ? `Schuif ${vast.join(' en ')} zijn voor ${naam}, hier ligt nu het minst.` : `Vaste plaats voor ${naam}.${schuif === 7 ? ' Dit is een kleine schuif: past het niet, kies dan een andere.' : ''}` };
 }
 const nieuwId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const bewaarProduct = (id, p) => { const { id: _, ...d } = p; Opslag.zet('product', id, d); };
@@ -201,7 +203,7 @@ function toonForm(id, schuif) {
       <div class="veld"><label for="inhoud">Inhoud per stuk</label><div class="rij" style="gap:6px"><input id="inhoud" name="inhoud" inputmode="decimal" value="${v.inhoud ? getal(v.inhoud) : ''}" placeholder="bv. 500"><select name="eenheid" aria-label="Eenheid">${EENHEDEN.map(e => `<option ${v.eenheid === e ? 'selected' : ''}>${e}</option>`).join('')}</select></div></div></div></div>
     <div class="veld"><label for="in">Ingevroren op</label><input id="in" name="in" type="date" value="${v.in}" max="${vandaag()}"></div>
     <div class="veld"><label for="verval">Vervaldatum (mag leeg blijven)</label><input id="verval" name="verval" type="date" value="${v.verval || ''}"><p class="klein" id="tip"></p></div>
-    <fieldset class="veld"><legend>Schuif</legend><p class="klein" id="waarom"></p><div class="kiesschuif">${VAKKEN.map((_, i) => `<label class="${i === 3 ? 'groot' : ''}"><input type="radio" name="schuif" value="${i + 1}" ${v.schuif === i + 1 ? 'checked' : ''}><b>${i + 1}</b><span>${esc(schuifNaam(i + 1))}</span><em></em></label>`).join('')}</div></fieldset>
+    <fieldset class="veld"><legend>Schuif</legend><p class="klein" id="waarom"></p><div class="kiesschuif">${VAKKEN.map((_, i) => `<label class="${{ 3: 'groot', 6: 'smal' }[i] || ''}"><input type="radio" name="schuif" value="${i + 1}" ${v.schuif === i + 1 ? 'checked' : ''}><b>${i + 1}</b><span>${esc(schuifNaam(i + 1))}${{ 3: ' (grote schuif)', 6: ' (kleine schuif)' }[i] || ''}</span><em></em></label>`).join('')}</div></fieldset>
     <div class="veld"><label for="nota">Nota (mag leeg blijven)</label><input id="nota" name="nota" value="${esc(v.nota || '')}"></div>
     <p class="fout" id="fout" role="alert" hidden></p>
     <button class="knop hoofd breed" id="klaar"></button></form>`);
@@ -353,12 +355,13 @@ function toonMaaltijden(meer) {
 }
 
 /* ---------- Instellingen ---------- */
+const KEUZES = ['1', '2', '3', '4', '5', '6', '7', '1,2', '2,3', '3,4', '4,5', '5,6', '6,7'];
 function toonInstellingen() {
   const i = instel();
   toonBlad('Instellingen', `<form id="inst" class="inhoud" style="padding:0;overflow:visible">
     <div class="veld"><label for="personen">Standaard aantal personen</label>${stapper('personen', i.personen, 1, 20)}</div>
     <div class="veld"><label for="thuis">Altijd in huis</label><textarea id="thuis" name="thuis">${esc(i.thuis)}</textarea><p class="klein">Met komma's ertussen. Dit telt bij de maaltijden niet als extra.</p></div>
-    <fieldset class="veld"><legend>Vaste schuif per productgroep</legend>${Object.entries(GROEPEN).map(([k, g]) => `<div class="rij" style="align-items:center"><label for="s-${k}">${g.naam}</label><select class="vast" style="width:110px" id="s-${k}" name="s-${k}">${VAKKEN.map((_, n) => `<option value="${n + 1}" ${vasteSchuif(k) === n + 1 ? 'selected' : ''}>Schuif ${n + 1}</option>`).join('')}</select></div>`).join('')}</fieldset>
+    <fieldset class="veld"><legend>Vaste schuif per productgroep</legend>${Object.entries(GROEPEN).map(([k, g]) => `<div class="rij" style="align-items:center"><label for="s-${k}">${g.naam}</label><select class="vast" style="width:140px" id="s-${k}" name="s-${k}">${KEUZES.map(c => `<option value="${c}" ${vasteSchuiven(k).join() === c ? 'selected' : ''}>Schuif ${c.replace(',', ' en ')}</option>`).join('')}</select></div>`).join('')}</fieldset>
     <button class="knop hoofd breed">Bewaren</button></form>
     ${Opslag.token ? '<button class="knop lijn breed" data-doe="uitloggen">Afmelden op dit toestel</button>' : '<button class="knop donker breed" data-doe="aanmelden">Aanmelden om te delen</button>'}
     <details><summary>Hoe berekent de app de datum?</summary><p class="klein" style="padding-top:8px">De bewaartijden zijn richtwaarden bij -18 °C, op basis van VRT NWS, Testaankoop en het Voedingscentrum. Voor snacks, aardappelproducten, wild en kruiden zijn het schattingen: kijk daar liefst op de verpakking.</p></details>
@@ -401,8 +404,8 @@ document.addEventListener('submit', async e => {
   if (f.id === 'form') bewaarForm();
   if (f.id === 'uit') haalUit(f.dataset.id, document.activeElement.id === 'd' ? 'deel' : e.submitter ? e.submitter.dataset.hoe : 'stuks');
   if (f.id === 'inst') {
-    const schuiven = {}; Object.keys(GROEPEN).forEach(k => schuiven[k] = +f['s-' + k].value);
-    Opslag.zet('instelling', 'instellingen', { personen: Math.min(20, Math.max(1, +f.personen.value || 3)), thuis: f.thuis.value.trim(), schuiven });
+    const vakken = {}; Object.keys(GROEPEN).forEach(k => vakken[k] = f['s-' + k].value.split(',').map(Number));
+    Opslag.zet('instelling', 'instellingen', { personen: Math.min(20, Math.max(1, +f.personen.value || 3)), thuis: f.thuis.value.trim(), vakken });
     sluit(); meld('Bewaard');
   }
   if (f.id === 'login') {
